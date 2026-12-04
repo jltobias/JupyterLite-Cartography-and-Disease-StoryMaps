@@ -61,6 +61,16 @@ window.STORYMAP_STOPS = [
     sources: [{label:"U.S. Army Medical Department, Preventive Medicine in World War II, volume VI, chapter III (1963)",url:"https://achh.army.mil/history/book-wwii-malaria-chapteriii/"},{label:"Exact Commons image and public-domain government-work notice",url:"https://commons.wikimedia.org/wiki/File:MalariaMap.jpg"}]
   },
   {
+    id: "measles-1971-1975", year: "1971–75", era: "State surveillance", title: "Measles deaths and reported cases", place: "United States", eventDate: "1971–1975 surveillance period", mapDate: "1978 map",
+    deck: "A state map compares measles deaths with reported cases.",
+    event: "CDC's Immunization Division published a map of measles deaths per 1,000 reported measles cases for the United States during 1971–1975. It shows a historical surveillance measure, not an outbreak's individual case locations.",
+    reading: "Read the five crosshatched classes as death-to-reported-case ratios by state. The legend ranges from fewer than 0.5 to more than 2.9 deaths per 1,000 reported cases. This is neither a count of deaths nor a population mortality rate.",
+    limits: "Reported cases are an imperfect denominator, and small counts can make a ratio unstable. State aggregation conceals variation within states. The map cannot by itself explain why rates differed, and it does not describe present-day measles risk.",
+    context: "The map illustrates the move from individual outbreak plots to routine, state-level surveillance comparisons. A separate national case time series can give longer context, but its case counts measure something different from this historical ratio.",
+    map: { title: "Measles deaths per 1,000 reported cases, 1971–1975", creator: "CDC Immunization Division", image: "measles-1971-1975-cdc-phil-30064.png", file: "https://wwwn.cdc.gov/phil/Details.aspx?pid=30064", sourceLabel: "Open CDC archive ↗", rights: "Public domain (CDC PHIL ID 30064)", creditNote: "Source: CDC Public Health Image Library, PHIL ID 30064. Available at no charge from the CDC website. This independent project is not endorsed by CDC, HHS, or the U.S. government.", alt: "Black-and-white United States state map with five crosshatch categories for measles deaths per 1,000 reported measles cases in 1971–1975." },
+    sources: [{label:"CDC PHIL ID 30064: original image, caption, and public-domain rights",url:"https://wwwn.cdc.gov/phil/Details.aspx?pid=30064"},{label:"CDC use of agency materials and attribution terms",url:"https://www.cdc.gov/other/agencymaterials.html"},{label:"Our World in Data: U.S. measles cases, 1919–2026 (separate measure)",url:"https://ourworldindata.org/grapher/number-of-measles-cases"}]
+  },
+  {
     id: "polio-1988-2023", year: "1988–2023", era: "Global surveillance", title: "Polio and the global scale", place: "Worldwide", eventDate: "1988 and 2023 comparison", mapDate: "2024 map",
     deck: "A retrospective map compares two moments in an eradication effort.",
     event: "This modern map compares countries where wild poliovirus was endemic in 1988 and 2023. It was created in 2024 using Global Polio Eradication Initiative information.",

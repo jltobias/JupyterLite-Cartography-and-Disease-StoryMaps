@@ -43,7 +43,7 @@
     addText("story-context", stop.context);
     addText("map-title", stop.map.title);
     addText("map-caption", stop.map.alt);
-    addText("map-credit", `${stop.map.creator} · ${stop.mapDate} · ${stop.map.rights} · Image shown without edits.`);
+    addText("map-credit", `${stop.map.creator} · ${stop.mapDate} · ${stop.map.rights} · Image shown without edits.${stop.map.creditNote ? ` ${stop.map.creditNote}` : ""}`);
     addText("stop-position", `${active + 1} of ${stops.length}`);
 
     const facts = $("story-facts");
@@ -58,6 +58,7 @@
     stop.sources.forEach(source => { const li = document.createElement("li"); addLink(li, source.label, source.url); sourceList.append(li); });
     const source = $("map-original");
     source.href = stop.map.file;
+    source.textContent = stop.map.sourceLabel || "Open source file ↗";
     source.setAttribute("aria-label", `Open source file and rights for ${stop.map.title}`);
 
     resetView();

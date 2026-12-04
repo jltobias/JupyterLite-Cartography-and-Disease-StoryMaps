@@ -1,0 +1,131 @@
+(() => {
+  "use strict";
+  const stops = window.STORYMAP_STOPS;
+  const $ = (id) => document.getElementById(id);
+  const timeline = $("timeline-track");
+  const image = $("map-image");
+  const stage = $("map-stage");
+  const message = $("map-message");
+  let active = 0;
+  let zoom = 1;
+  let offsetX = 0;
+  let offsetY = 0;
+  let drag = null;
+
+  function addText(id, value) { $(id).textContent = value; }
+  function addLink(parent, label, url) {
+    const a = document.createElement("a");
+    a.href = url;
+    a.textContent = label;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    parent.append(a);
+  }
+  function updateTransform() { image.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${zoom})`; }
+  function resetView() { zoom = 1; offsetX = 0; offsetY = 0; updateTransform(); }
+  function changeZoom(factor) { zoom = Math.max(1, Math.min(6, +(zoom * factor).toFixed(2))); if (zoom === 1) { offsetX = 0; offsetY = 0; } updateTransform(); }
+  function navigate(index) { location.hash = stops[Math.max(0, Math.min(stops.length - 1, index))].id; }
+
+  function render() {
+    let requested = "";
+    try { requested = decodeURIComponent(location.hash.slice(1)); } catch { /* Fall back to the first stop. */ }
+    const found = stops.findIndex(stop => stop.id === requested);
+    active = found < 0 ? 0 : found;
+    const stop = stops[active];
+    if (found < 0) history.replaceState(null, "", `#${stop.id}`);
+    document.title = `${stop.title} | Cartography and Disease`;
+    addText("story-era", `${stop.year}  /  ${stop.era}`);
+    addText("story-title", stop.title);
+    addText("story-deck", stop.deck);
+    addText("story-event", stop.event);
+    addText("story-reading", stop.reading);
+    addText("story-limits", stop.limits);
+    addText("story-context", stop.context);
+    addText("map-title", stop.map.title);
+    addText("map-caption", stop.map.alt);
+    addText("map-credit", `${stop.map.creator} · ${stop.mapDate} · ${stop.map.rights} · Image shown without edits.`);
+    addText("stop-position", `${active + 1} of ${stops.length}`);
+
+    const facts = $("story-facts");
+    facts.replaceChildren();
+    [["Place", stop.place], ["Event / period", stop.eventDate], ["Map date", stop.mapDate]].forEach(([name, value]) => {
+      const dt = document.createElement("dt"); dt.textContent = name;
+      const dd = document.createElement("dd"); dd.textContent = value;
+      facts.append(dt, dd);
+    });
+    const sourceList = $("story-sources");
+    sourceList.replaceChildren();
+    stop.sources.forEach(source => { const li = document.createElement("li"); addLink(li, source.label, source.url); sourceList.append(li); });
+    const source = $("map-original");
+    source.href = stop.map.file;
+    source.setAttribute("aria-label", `Open source file and rights for ${stop.map.title}`);
+
+    resetView();
+    message.hidden = false;
+    message.textContent = "Loading map image…";
+    image.style.opacity = "0";
+    image.alt = stop.map.alt;
+    image.onload = () => { message.hidden = true; image.style.opacity = "1"; };
+    image.onerror = () => {
+      image.style.opacity = "0";
+      message.replaceChildren(document.createTextNode("The image could not load here. "));
+      addLink(message, "Open the verified source file ↗", stop.map.file);
+      message.hidden = false;
+    };
+    image.src = stop.map.image;
+
+    [...timeline.children].forEach((button, i) => {
+      button.classList.toggle("active", i === active);
+      if (i === active) { button.setAttribute("aria-current", "step"); button.scrollIntoView({block:"nearest", inline:"center"}); }
+      else button.removeAttribute("aria-current");
+    });
+    $("prev-stop").disabled = active === 0;
+    $("next-stop").disabled = active === stops.length - 1;
+    $("story-panel").scrollTop = 0;
+  }
+
+  stops.forEach((stop, i) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "timeline-stop";
+    button.innerHTML = `<span class="timeline-year"></span><span class="timeline-dot" aria-hidden="true"></span><span class="timeline-name"></span>`;
+    button.querySelector(".timeline-year").textContent = stop.year;
+    button.querySelector(".timeline-name").textContent = stop.title;
+    button.setAttribute("aria-label", `${stop.year}: ${stop.title}`);
+    button.addEventListener("click", () => navigate(i));
+    timeline.append(button);
+  });
+  addText("timeline-count", `${stops.length} map stops`);
+  $("prev-stop").addEventListener("click", () => navigate(active - 1));
+  $("next-stop").addEventListener("click", () => navigate(active + 1));
+  $("zoom-in").addEventListener("click", () => changeZoom(1.35));
+  $("zoom-out").addEventListener("click", () => changeZoom(1 / 1.35));
+  $("zoom-reset").addEventListener("click", resetView);
+  $("fullscreen-map").addEventListener("click", () => {
+    if (document.fullscreenElement === stage) document.exitFullscreen();
+    else if (stage.requestFullscreen) stage.requestFullscreen();
+  });
+  document.addEventListener("fullscreenchange", () => {
+    const full = document.fullscreenElement === stage;
+    $("fullscreen-map").textContent = full ? "Exit full screen" : "Full screen ⛶";
+    $("fullscreen-map").setAttribute("aria-label", full ? "Exit full screen" : "View map full screen");
+  });
+  stage.addEventListener("wheel", e => { e.preventDefault(); changeZoom(e.deltaY < 0 ? 1.15 : 1 / 1.15); }, {passive:false});
+  stage.addEventListener("pointerdown", e => {
+    if (e.target.closest("button, a") || zoom === 1) return;
+    drag = { x:e.clientX - offsetX, y:e.clientY - offsetY };
+    stage.setPointerCapture(e.pointerId);
+    stage.classList.add("dragging");
+  });
+  stage.addEventListener("pointermove", e => { if (!drag) return; offsetX = e.clientX - drag.x; offsetY = e.clientY - drag.y; updateTransform(); });
+  function endDrag() { drag = null; stage.classList.remove("dragging"); }
+  stage.addEventListener("pointerup", endDrag);
+  stage.addEventListener("pointercancel", endDrag);
+  stage.addEventListener("keydown", e => {
+    if (e.key === "+" || e.key === "=") { e.preventDefault(); changeZoom(1.35); }
+    if (e.key === "-") { e.preventDefault(); changeZoom(1 / 1.35); }
+    if (e.key === "0") { e.preventDefault(); resetView(); }
+  });
+  window.addEventListener("hashchange", render);
+  render();
+})();

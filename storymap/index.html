@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An illustrated timeline of disease mapping, medical geography, and spatial epidemiology.">
+  <title>Cartography and Disease | StoryMap</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#story-title">Skip to the story</a>
+  <header class="masthead">
+    <a class="brand" href="https://github.com/jltobias/JupyterLite-Cartography-and-Disease-StoryMaps" aria-label="Cartography and Disease project home">
+      <span class="brand-mark" aria-hidden="true">✣</span>
+      <span><strong>Cartography &amp; Disease</strong><small>A history in maps</small></span>
+    </a>
+    <div class="masthead-right"><span class="prototype-badge">Prototype</span><a href="https://github.com/jltobias/JupyterLite-Cartography-and-Disease-StoryMaps/blob/main/REFERENCES.md">References ↗</a></div>
+  </header>
+
+  <nav class="timeline" aria-label="StoryMap timeline">
+    <div class="timeline-heading"><span>Explore the timeline</span><span id="timeline-count"></span></div>
+    <details class="timeline-context"><summary>Before and beyond these map stops</summary><p><a href="https://classics.mit.edu/Hippocrates/airwatpl.html" target="_blank" rel="noopener noreferrer">Airs, Waters, and Places</a> (c. 400 BCE) connected health with local environments but contains no disease map. Ancient and medieval epidemics, including the Plague of Athens, the Justinianic plague, and the Black Death, are candidates for sourced context. <a href="https://pubmed.ncbi.nlm.nih.gov/11624707/" target="_blank" rel="noopener noreferrer">Ragusa’s 1377 isolation decree</a> offers an early example of geographic disease control. <a href="https://books.google.co.uk/books?id=0ORiAAAAcAAJ" target="_blank" rel="noopener noreferrer">Filippo de Arrieta’s 1694 account</a> included plague containment maps; no exact zero-fee public-domain or CC0 scan has yet cleared this project’s image rule. Later GIS, dashboards, and statistical models are discussed in <a href="https://doi.org/10.1016/j.patter.2022.100507" target="_blank" rel="noopener noreferrer">Koch’s history of disease mapping</a>. These are reading links, not reproduced maps.</p></details>
+    <div class="timeline-track" id="timeline-track"></div>
+  </nav>
+
+  <main class="layout">
+    <article class="story-panel" id="story-panel" aria-labelledby="story-title">
+      <div class="story-content">
+        <p class="eyebrow" id="story-era"></p>
+        <h1 id="story-title"></h1>
+        <p class="deck" id="story-deck"></p>
+        <dl class="facts" id="story-facts"></dl>
+
+        <section aria-labelledby="event-heading"><h2 id="event-heading">The event and the map</h2><p id="story-event"></p></section>
+        <section aria-labelledby="reading-heading"><h2 id="reading-heading">Reading this map</h2><p id="story-reading"></p></section>
+        <section class="caution" aria-labelledby="limits-heading"><h2 id="limits-heading">What it cannot tell us</h2><p id="story-limits"></p></section>
+        <section aria-labelledby="place-heading"><h2 id="place-heading">Place in the timeline</h2><p id="story-context"></p></section>
+        <section class="sources" aria-labelledby="sources-heading"><h2 id="sources-heading">Sources and map rights</h2><ul id="story-sources"></ul></section>
+      </div>
+      <div class="story-nav"><button id="prev-stop" type="button">← Previous</button><span id="stop-position" aria-live="polite"></span><button id="next-stop" type="button">Next →</button></div>
+    </article>
+
+    <section class="map-panel" aria-label="Historical map image viewer">
+      <div class="map-toolbar"><div><span class="map-toolbar-label">HISTORICAL MAP</span><h2 id="map-title"></h2></div><a id="map-original" target="_blank" rel="noopener noreferrer">Open source file ↗</a></div>
+      <div class="map-stage" id="map-stage" tabindex="0" aria-label="Pan and zoom historical map image">
+        <div class="map-backdrop" aria-hidden="true"></div>
+        <img id="map-image" alt="" draggable="false">
+        <div class="map-message" id="map-message" role="status">Loading map image…</div>
+        <button class="fullscreen-control" id="fullscreen-map" type="button" aria-label="View map full screen">Full screen ⛶</button>
+        <div class="zoom-controls" aria-label="Map image controls"><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="zoom-reset" type="button" aria-label="Reset view">⌂</button></div>
+      </div>
+      <div class="map-caption"><p id="map-caption"></p><p id="map-credit"></p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>Historical maps shown here are individually verified public domain or CC0 files. No basemap or tile service is used.</span><a href="https://github.com/jltobias/JupyterLite-Cartography-and-Disease-StoryMaps#source-and-reuse-policy">Source and reuse policy ↗</a></footer>
+  <script src="stops.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

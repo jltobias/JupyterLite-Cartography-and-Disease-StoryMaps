@@ -42,6 +42,14 @@
     addText("story-reading", stop.reading);
     addText("story-limits", stop.limits);
     addText("story-context", stop.context);
+    const expanded = $("expanded-history");
+    expanded.open = false;
+    const paragraphs = $("expanded-paragraphs");
+    paragraphs.replaceChildren();
+    (stop.expanded?.paragraphs || []).forEach(value => { const p = document.createElement("p"); p.textContent = value; paragraphs.append(p); });
+    const publications = $("expanded-publications");
+    publications.replaceChildren();
+    (stop.expanded?.publications || []).forEach(source => { const li = document.createElement("li"); addLink(li, source.label, source.url); publications.append(li); });
     addText("event-heading", pending ? "The event or period" : "The event and the map");
     addText("reading-heading", pending ? "Spatial perspective" : "Reading this map");
     addText("sources-heading", pending ? "Sources and map search" : "Sources and map rights");

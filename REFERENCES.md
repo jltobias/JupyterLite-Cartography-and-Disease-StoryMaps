@@ -2,7 +2,7 @@
 
 This bibliography covers the publications, historical documents, archival records, and web sources cited in the [README](README.md) and used in the Cartography and Disease StoryMap prototype. It is a **source register for work in progress**. Publication date, outbreak date, and date of a later digital image can differ; each StoryMap stop displays those dates separately.
 
-**Current repository use:** The repository stores the original generated [splash illustration](assets/cartography-disease-splash.png), the original [map-pending placeholder](storymap/map-pending.svg), and one unedited public-domain [CDC measles map](storymap/measles-1971-1975-cdc-phil-30064.png). The [41-stop StoryMap](storymap/index.html#athens-430-bce) displays eight remote Commons maps and that local CDC map, each individually cleared below; 32 stops display the local placeholder. No other third-party map image, dataset, basemap tile, article figure, photograph, or video has been copied into the repository. A citation or link below does not grant permission to reproduce a work.
+**Current repository use:** The repository stores the original generated [splash illustration](assets/cartography-disease-splash.png), the original [map-pending placeholder](storymap/map-pending.svg), and one unedited public-domain [CDC measles map](storymap/measles-1971-1975-cdc-phil-30064.png). The [41-stop StoryMap](storymap/index.html#athens-430-bce) displays twelve remote public-domain or CC0 maps and that local CDC map, each individually cleared below; 28 stops display the local placeholder. No other third-party map image, dataset, basemap tile, article figure, photograph, or video has been copied into the repository. A citation or link below does not grant permission to reproduce a work.
 
 ## Map eligibility rule
 
@@ -12,7 +12,7 @@ An event can be a narrative stop before an eligible map is found. Such stops dis
 
 ## Expanded timeline research sources
 
-The following sources support the 33 added stops. Links are to primary publications, public-health agencies, museums, or scholarly analyses. Dates in the stop titles identify the event or period, not necessarily the publication date. Except for the 1976 Ebola stop's retrospective CDC image, these stops show the original placeholder. No linked source's text, chart, map, or figure is copied into the repository.
+The following sources support the 33 added stops. Links are to primary publications, public-health agencies, museums, or scholarly analyses. Dates in the stop titles identify the event or period, not necessarily the publication date. Five of these added stops display individually cleared maps; the remaining 28 display the original placeholder. No linked source's text, chart, map, or figure is copied into the repository.
 
 | Stop | Publication or source cited in the StoryMap | Image status |
 | --- | --- | --- |
@@ -50,6 +50,54 @@ The following sources support the 33 added stops. Links are to primary publicati
 | [Dengue](storymap/index.html#dengue-2024) | WHO, [“Dengue: global situation, surveillance and progress—2024 update”](https://www.who.int/publications/i/item/who-wer10052-665-678), *Weekly Epidemiological Record* (2025); [CDC historical dengue data](https://www.cdc.gov/dengue/data-research/facts-stats/historic-data.html). | Placeholder |
 | [U.S. measles status](storymap/index.html#measles-2026) | [CDC and partners, “Joint Statement: Loss of U.S. Measles Elimination Status”](https://www.cdc.gov/media/releases/2026/loss-of-usmeasles-elimination-status.html), November 17, 2026; [CDC current measles data](https://www.cdc.gov/measles/data-research/). | Placeholder; separate from the 1971–1975 map |
 
+## Expanded stop publication bibliography
+
+Each StoryMap stop links to the publication below in its expandable history panel. These are citations for historical interpretation; no publication text, map, or figure is reproduced. Original narrative wording is the project's own.
+
+| Stop | Publication linked in the expanded history |
+| --- | --- |
+| [The Plague of Athens](storymap/index.html#athens-430-bce) | [Thucydides, History of the Peloponnesian War, book 2, sections 47–54 (5th century BCE)](https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0003.tlg001.1st1K-eng2:2.47.1/) |
+| [Airs, waters, and places](storymap/index.html#hippocrates-400-bce) | [Hippocratic Corpus, Airs, Waters, and Places, translated by Francis Adams](https://classics.mit.edu/Hippocrates/airwatpl.html) |
+| [The Antonine epidemic](storymap/index.html#antonine-165) | [Newfield, Duggan, and Poinar, Smallpox's antiquity in doubt, Journal of Roman Archaeology (2022)](https://doi.org/10.1017/S1047759422000290) |
+| [Justinianic plague](storymap/index.html#justinian-541) | [Ancient Yersinia pestis genomes from across Western Europe reveal early diversification during the First Pandemic, PNAS (2019)](https://pubmed.ncbi.nlm.nih.gov/31164419/) |
+| [Smallpox in eighth-century Japan](storymap/index.html#japan-smallpox-735) | [Hiroki Ichi, The 735–737 Japanese Smallpox Epidemic in Terms of Traffic Phenomena, IATSS Review (2021)](https://www.jstage.jst.go.jp/article/iatssreview/46/2/46_96/_pdf) |
+| [The Black Death](storymap/index.html#black-death-1347) | [Spyrou and colleagues, The source of the Black Death in fourteenth-century central Eurasia, Nature (2022)](https://doi.org/10.1038/s41586-022-04800-3) |
+| [Ragusa's isolation decree](storymap/index.html#ragusa-1377) | [Tognotti, Lessons from the History of Quarantine, Emerging Infectious Diseases (2013)](https://wwwnc.cdc.gov/eid/article/19/2/12-0312_article) |
+| [English sweating sickness](storymap/index.html#sweating-sickness-1485) | [The English Sweating Sickness, 1485 to 1551, New England Journal of Medicine (1997)](https://www.nejm.org/doi/full/10.1056/nejm199702203360812) |
+| [Smallpox in central Mexico](storymap/index.html#mexico-smallpox-1520) | [McCaa, Was the sixteenth century a demographic catastrophe for Mexico?, Papeles de Población (1999)](https://dialnet.unirioja.es/servlet/articulo?codigo=8366171) |
+| [The first cocoliztli epidemic](storymap/index.html#cocoliztli-1545) | [Vågene and colleagues, Salmonella enterica genomes from victims of a major sixteenth-century epidemic in Mexico, Nature Ecology & Evolution (2018)](https://www.nature.com/articles/s41559-017-0446-6) |
+| [The Great Plague of London](storymap/index.html#london-plague-1665) | [Bills of Mortality: tracking disease in early modern London, historical review](https://pmc.ncbi.nlm.nih.gov/articles/PMC7154511/) |
+| [Plague cordons around Bari](storymap/index.html#arrieta-bari-1692) | [Arrieta, Raguaglio historico del contaggio occorso nella provincia di Bari (1694)](https://books.google.co.uk/books?id=0ORiAAAAcAAJ) |
+| [Yellow fever in Philadelphia](storymap/index.html#philadelphia-1793) | [Benjamin Rush, An Account of the Bilious Remitting Yellow Fever of Philadelphia in 1793 (1794)](https://wellcomecollection.org/works/hud24ppq) |
+| [Jenner's smallpox vaccination](storymap/index.html#jenner-1796) | [Riedel, Edward Jenner and the history of smallpox and vaccination, Baylor University Medical Center Proceedings (2005)](https://pmc.ncbi.nlm.nih.gov/articles/PMC1200696/) |
+| [Yellow fever in New York](storymap/index.html#seaman-1798) | [Valentine Seaman, An inquiry into the cause of the prevalence of the yellow fever in New-York (1798)](https://wellcomecollection.org/works/ac8t9tfc) |
+| [The first cholera pandemic](storymap/index.html#cholera-first-1817) | [National Library of Medicine, Cholera Online: A Pandemic in Text and Images](https://www.nlm.nih.gov/exhibition/cholera/introduction.html) |
+| [Cholera and Cincinnati geology](storymap/index.html#lea-1850) | [John Lea, Cholera, with Reference to the Geological Theory (1850)](https://collections.nlm.nih.gov/bookviewer?PID=nlm:nlmuid-101769442-bk) |
+| [Yellow fever in New Orleans](storymap/index.html#new-orleans-1853) | [Report of the Sanitary Commission on the Epidemic Yellow Fever of 1853 (1854)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9956481/) |
+| [Cholera in Soho](storymap/index.html#snow-1854) | [John Snow, On the Mode of Communication of Cholera, second edition (1855)](https://wellcomecollection.org/works/uqa27qrt) |
+| [The 1889 respiratory pandemic](storymap/index.html#russian-flu-1889) | [What we can learn from the dynamics of the 1889 Russian flu pandemic, Journal of Clinical Medicine (2021)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8601188/) |
+| [Consumption in Washington](storymap/index.html#tuberculosis-1901) | [Map of the city of Washington showing the location of fatal cases of consumption, year ended June 30, 1901, archival record](https://michmemories.org/index.php/records/map-city-washington-showing-location-fatal-cases-consumption-year-ended-june-30-1901) |
+| [Polio in New York City](storymap/index.html#polio-1916) | [Nicoll, Epidemiologic Data in the Poliomyelitis Epidemic in New York State, American Journal of Diseases of Children (1917)](https://doi.org/10.1001/archpedi.1917.01910080002001) |
+| [The 1918 influenza pandemic](storymap/index.html#influenza-1918) | [CDC, Three Waves of the 1918 Influenza Pandemic](https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1918-commemoration/three-waves.htm) |
+| [Areas believed malarious](storymap/index.html#malaria-1934) | [U.S. Army Medical Department, Preventive Medicine in World War II: Malaria, historical volume](https://achh.army.mil/history/book-wwii-malaria-default/) |
+| [The polio vaccine enters use](storymap/index.html#polio-vaccine-1955) | [CDC, 50th Anniversary of the First Effective Polio Vaccine, MMWR (2005)](https://www.cdc.gov/mmwR/preview/mmwrhtml/mm5413a5.htm) |
+| [The 1957 H2N2 influenza pandemic](storymap/index.html#influenza-1957) | [CDC, 1957–1958 Influenza Pandemic](https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1957-1958-pandemic.html) |
+| [Measles vaccine is licensed](storymap/index.html#measles-vaccine-1963) | [CDC, Epidemiology and Prevention of Vaccine-Preventable Diseases: Measles](https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-13-measles.html) |
+| [The 1968 H3N2 influenza pandemic](storymap/index.html#influenza-1968) | [Kilbourne, Influenza Pandemics of the 20th Century, Emerging Infectious Diseases (2006)](https://wwwnc.cdc.gov/eid/article/12/1/05-1254_article) |
+| [Measles deaths and reported cases](storymap/index.html#measles-1971-1975) | [CDC Public Health Image Library, measles deaths per 1,000 reported cases, 1971–1975, image 30064](https://wwwn.cdc.gov/phil/Details.aspx?pid=30064) |
+| [First recognized Ebola outbreaks](storymap/index.html#ebola-1976) | [CDC, Ebola Outbreak History](https://www.cdc.gov/ebola/outbreaks/index.html) |
+| [HIV/AIDS enters surveillance](storymap/index.html#hiv-aids-1981) | [CDC, Pneumocystis Pneumonia—Los Angeles, MMWR (1981)](https://www.cdc.gov/mmwr/preview/mmwrhtml/june_5.htm) |
+| [Polio and the global scale](storymap/index.html#polio-1988-2023) | [Global Polio Eradication Initiative, About Polio and Eradication](https://polioeradication.org/about-polio/) |
+| [SARS across borders](storymap/index.html#sars-2003) | [WHO, Summary of probable SARS cases, November 2002–July 2003](https://www.who.int/publications/m/item/summary-of-probable-sars-cases-with-onset-of-illness-from-1-November-2002-to-31-July-2003) |
+| [The 2009 H1N1 pandemic](storymap/index.html#h1n1-2009) | [CDC, 2009 H1N1 Pandemic: Summary and Burden](https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/2009-h1n1-pandemic.html) |
+| [Ebola in West Africa](storymap/index.html#ebola-west-africa-2014) | [WHO, Ebola outbreak 2014–2016 in West Africa](https://www.who.int/emergencies/situations/ebola-outbreak-2014-2016-West-Africa) |
+| [Zika in the Americas](storymap/index.html#zika-2015) | [WHO, Zika Virus Outbreak: Situation and Response](https://www.who.int/emergencies/situations/zika-virus-outbreak) |
+| [Cholera in Yemen](storymap/index.html#yemen-cholera-2017) | [WHO Eastern Mediterranean Region, Cholera in Yemen: Situation Report (2020)](https://applications.emro.who.int/docs/WHOEMCSR314E-eng.pdf) |
+| [COVID-19 and live dashboards](storymap/index.html#covid-2020) | [WHO, COVID-19 Dashboard: Data and Reporting Methods](https://data.who.int/dashboards/covid19/data) |
+| [Global mpox outbreaks](storymap/index.html#mpox-2022) | [WHO, Mpox: Questions and Answers](https://www.who.int/news-room/questions-and-answers/item/mpox) |
+| [Global dengue upsurge](storymap/index.html#dengue-2024) | [WHO, Dengue: global situation, surveillance and progress—2024 update, Weekly Epidemiological Record (2025)](https://www.who.int/publications/i/item/who-wer10052-665-678) |
+| [U.S. measles elimination status](storymap/index.html#measles-2026) | [CDC and partners, Joint Statement: Loss of U.S. Measles Elimination Status (2026)](https://www.cdc.gov/media/releases/2026/loss-of-usmeasles-elimination-status.html) |
+
 ### Additional chronology and timeline-design leads
 
 - Damir Huremović, [“Brief History of Pandemics (Pandemics Throughout History)”](https://doi.org/10.1007/978-3-030-15346-5_2), in *Psychiatry of Pandemics* (Springer, 2019), 7–35; [PubMed Central record](https://pmc.ncbi.nlm.nih.gov/articles/PMC7123574/). Broad historical survey used to identify candidate periods. The publisher's page offers a paid chapter preview; no chapter text, images, or figures are reproduced.
@@ -58,7 +106,7 @@ The following sources support the 33 added stops. Links are to primary publicati
 - The supplied [HISTORY.com pandemic timeline URL](https://www.history.com/articles/pandemics-timeline) redirected to an unrelated historytv.pl page when checked December 4, 2026. It was not used to support a stop or as an image source.
 - Daniel Rosenberg and Anthony Grafton, [*Cartographies of Time: A History of the Timeline*](https://rarebooks.blogs.princeton.edu/2009/11/cartographies-of-time-a-histor/) (New York: Princeton Architectural Press, 2010), ISBN 978-1-56898-763-7; [Goodreads discovery record](https://www.goodreads.com/en/book/show/7789323-cartographies-of-time). Design reference for distinguishing event dates, map dates, and the timeline's deliberately non-proportional stop spacing. The book and its illustrations are copyrighted; no text or image is reproduced.
 
-Searches for historical maps of the Antonine epidemic, eighth-century Japanese smallpox, the 1889 respiratory pandemic, and early vaccination did not yield a specific event map with file-level public-domain or CC0 clearance. A [public-domain scan of Jenner's publication](https://commons.wikimedia.org/wiki/File:Eduardi_Jenneri,_Med._D._et_Reg._Scient._Acad._Soc._Disquisitio_de_caussis_et_effectibus_variolarum_vaccinarum_(IA_b28748657).pdf) is a text source, not a disease map. The six new stops therefore display the original placeholder.
+Searches for historical maps of the Antonine epidemic, eighth-century Japanese smallpox, the 1889 respiratory pandemic, and early vaccination did not yield a specific event map with file-level public-domain or CC0 clearance. A [public-domain scan of Jenner's publication](https://commons.wikimedia.org/wiki/File:Eduardi_Jenneri,_Med._D._et_Reg._Scient._Acad._Soc._Disquisitio_de_caussis_et_effectibus_variolarum_vaccinarum_(IA_b28748657).pdf) is a text source, not a disease map. Those stops therefore display the original placeholder.
 
 **Map candidates excluded after exact-file checks:** The [1918 influenza world map](https://commons.wikimedia.org/wiki/File:1918_Flu_pandemic-en.svg) is CC BY-SA 3.0; the [London 1665 plague chart](https://commons.wikimedia.org/wiki/File:Chart_of_distribution_of_the_Great_Plague,_1665_Wellcome_M0010438.jpg) and [1900–1907 Brisbane plague map](https://commons.wikimedia.org/wiki/File:Map_showing_the_location_of_Bubonic_Plague_cases_for_eight_years_(1900-1907)_in_Brisbane_and_suburbs.jpg) are CC BY 4.0. None is displayed or imported. The 1917 U.S. Public Health Service polio report contains historical maps and is linked for research; its map image has not been extracted or entered into the image ledger.
 

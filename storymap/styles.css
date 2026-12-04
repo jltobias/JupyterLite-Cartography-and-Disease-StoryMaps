@@ -30,3 +30,10 @@
   .map-caption{padding:7px 16px 9px}.map-caption p{font-size:11px;line-height:1.3}
   .site-footer{flex:none;padding-top:6px;padding-bottom:6px;font-size:10px}
 }
+.expanded-history{border-top:1px solid #ccc9bd;margin-top:16px;padding-top:14px}
+.expanded-history summary{cursor:pointer;color:#994e2e;font:700 12px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.expanded-history[open] summary{margin-bottom:13px}
+.expanded-history p{font-size:14.5px;line-height:1.55;margin:0 0 12px}
+.expanded-history h2{font:700 12px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#994e2e;margin:16px 0 8px}
+.expanded-history ul{padding-left:19px;margin:0}
+.expanded-history li{font:13px/1.45 Arial,sans-serif;margin-bottom:8px}

@@ -1,6 +1,6 @@
 # StoryMap expansion plan
 
-The [41-stop prototype](storymap/index.html#athens-430-bce) demonstrates the layout, navigation, map frame, interpretation, and source credit for one outbreak or period per stop. Nine stops have verified map images; 32 have researched narratives and an original placeholder. The [README](README.md#prototype-image-credits) and [REFERENCES](REFERENCES.md#prototype-map-attributions) record each displayed map and its exact-file rights.
+The [41-stop prototype](storymap/index.html#athens-430-bce) demonstrates the layout, navigation, map frame, interpretation, and source credit for one outbreak or period per stop. Thirteen stops have verified map images; 28 have researched narratives and an original placeholder. Sixteen stops have dated, sourced case or death figures. The [README](README.md#prototype-image-credits) and [REFERENCES](REFERENCES.md#prototype-map-attributions) record each displayed map and its exact-file rights.
 
 ## Editorial sequence
 
@@ -25,7 +25,7 @@ Daniel Rosenberg and Anthony Grafton's [*Cartographies of Time*](https://rareboo
 
 Historical causation and figures need special care. The causes and death estimates of many ancient outbreaks are uncertain; the pathogen behind cocoliztli and the 1889–1890 respiratory pandemic should be presented as debated. Recent outbreak counts can change. The new 2026 measles stop cites the [CDC's November 17, 2026 statement](https://www.cdc.gov/media/releases/2026/loss-of-usmeasles-elimination-status.html) without importing a current map, chart, dataset, or case total. The older [CDC PHIL 1971–1975 measles map](https://wwwn.cdc.gov/phil/Details.aspx?pid=30064) is a separate historical surveillance stop. Consult current official outbreak records again when updating any modern stop.
 
-The [dengue source review](REFERENCES.md#dengue-surveillance-and-map-source-review) records CDC's 2010–2025 historical surveillance page, the Think Global Health tracker, Wikimedia Commons' dengue discovery categories, and OpenDengue. The OpenDengue site and Figshare dataset are CC BY 4.0, and no exact public-domain or CC0 dengue map has been cleared for this prototype. No dengue data, graphic, or map is incorporated.
+The [dengue source review](REFERENCES.md#dengue-surveillance-and-map-source-review) records CDC's 2010–2025 historical surveillance page, the Think Global Health tracker, Wikimedia Commons' dengue discovery categories, and OpenDengue. The OpenDengue site and Figshare dataset are CC BY 4.0. An older public-domain CDC dengue distribution map was found, but its period does not match the 2024 upsurge, so the map frame remains a placeholder. WHO's revised 2024 case and death totals are cited as narrative context only; no dengue dataset or graphic is incorporated.
 
 The [Africa Commons category review](REFERENCES.md#africa-infectious-disease-map-review) documents an exact public-domain CDC Ebola distribution file now displayed at the 1976 stop as a 2010 retrospective map. [McDow's HIV history](https://origins.osu.edu/article/century-hiv-world-aids-day-africa-actup-unaids) and [Ngom and colleagues' outbreak-analysis preprint](https://www.researchsquare.com/article/rs-2487921/v1) are reading leads; neither authorizes copying its maps or figures.
 

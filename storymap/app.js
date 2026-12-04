@@ -45,7 +45,7 @@
     addText("event-heading", pending ? "The event or period" : "The event and the map");
     addText("reading-heading", pending ? "Spatial perspective" : "Reading this map");
     addText("sources-heading", pending ? "Sources and map search" : "Sources and map rights");
-    addText("map-kind", pending ? "MAP SOURCE PENDING" : "HISTORICAL MAP");
+    addText("map-kind", pending ? "MAP SOURCE PENDING" : "DOCUMENTED MAP");
     addText("map-title", stop.map.title);
     addText("map-caption", stop.map.alt);
     addText("map-credit", pending ? `${stop.map.creator} · ${stop.map.rights} · Original placeholder; no historical map reproduced.` : `${stop.map.creator} · ${stop.mapDate} · ${stop.map.rights} · Image shown without edits.${stop.map.creditNote ? ` ${stop.map.creditNote}` : ""}`);
@@ -53,7 +53,7 @@
 
     const facts = $("story-facts");
     facts.replaceChildren();
-    [["Place", stop.place], ["Event / period", stop.eventDate], [pending ? "Map status" : "Map date", stop.mapDate]].forEach(([name, value]) => {
+    [["Place", stop.place], ["Event / period", stop.eventDate], [pending ? "Map status" : "Map date", stop.mapDate], ["Cases", stop.stats?.cases || "No verified total for this stop"], ["Deaths", stop.stats?.deaths || "No verified total for this stop"]].forEach(([name, value]) => {
       const dt = document.createElement("dt"); dt.textContent = name;
       const dd = document.createElement("dd"); dd.textContent = value;
       facts.append(dt, dd);
@@ -61,6 +61,8 @@
     const sourceList = $("story-sources");
     sourceList.replaceChildren();
     stop.sources.forEach(source => { const li = document.createElement("li"); addLink(li, source.label, source.url); sourceList.append(li); });
+    if (stop.stats?.source) { const li = document.createElement("li"); addLink(li, `Case and death figures: ${stop.stats.scope}`, stop.stats.source); sourceList.append(li); }
+    if (stop.map.rightsSource) { const li = document.createElement("li"); addLink(li, "Exact image file and rights", stop.map.rightsSource); sourceList.append(li); }
     const source = $("map-original");
     source.href = stop.map.file;
     source.textContent = stop.map.sourceLabel || "Open source file ↗";

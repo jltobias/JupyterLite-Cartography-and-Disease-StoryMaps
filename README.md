@@ -8,11 +8,11 @@
 
 ## Explore
 
-The StoryMap prototype opens from this repository. Other experiences remain linked to their descriptions until they are built and verified. The [live Ebola StoryMap](https://jltobias.github.io/JupyterLite-Ebola-1976-2026-StoryMaps/#nzara-1976) shows the visual style and navigation that inspired this original implementation.
+The StoryMap prototype files are in this repository and can be previewed from a local checkout. A public StoryMap URL will be added after GitHub Pages is configured and verified. Other experiences remain linked to their descriptions until they are built. The [live Ebola StoryMap](https://jltobias.github.io/JupyterLite-Ebola-1976-2026-StoryMaps/#nzara-1976) shows the visual style and navigation that inspired this original implementation.
 
 | Experience | Open now | Project status |
 | --- | --- | --- |
-| 🗺️ StoryMap and timeline | [Open the prototype](storymap/index.html#seaman-1798) · [StoryMap design](#storymap-and-timeline) | Seven-stop prototype |
+| 🗺️ StoryMap and timeline | [Prototype source](storymap/index.html) · [StoryMap design](#storymap-and-timeline) | Seven-stop prototype; public deployment pending |
 | 📖 Jupyter Book | [Book outline](#jupyter-book) · [live Ebola book example](https://jltobias.github.io/JupyterLite-Ebola-1976-2026-StoryMaps/book/) | Planned |
 | 💻 JupyterLite Lab with notebooks | [Lab outline](#jupyterlite-lab-and-notebooks) · [live Ebola lab example](https://jltobias.github.io/JupyterLite-Ebola-1976-2026-StoryMaps/lab/lab/index.html) | Planned |
 | 🧭 2D maps | [Map collection](#2d-maps) · [Snow map archive record](https://wellcomecollection.org/works/uxgfjt62) | Archive record available; file eligibility pending final check |

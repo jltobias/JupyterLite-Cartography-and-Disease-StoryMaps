@@ -1,17 +1,17 @@
 # StoryMap expansion plan
 
-The [eight-stop prototype](storymap/index.html#seaman-1798) demonstrates the layout, navigation, map frame, interpretation, and source credit for one outbreak or period per stop. The [README](README.md#prototype-image-credits) and [REFERENCES](REFERENCES.md#prototype-map-attributions) record each displayed image and its exact-file rights.
+The [35-stop prototype](storymap/index.html#athens-430-bce) demonstrates the layout, navigation, map frame, interpretation, and source credit for one outbreak or period per stop. Nine stops have verified map images; 26 have researched narratives and an original placeholder. The [README](README.md#prototype-image-credits) and [REFERENCES](REFERENCES.md#prototype-map-attributions) record each displayed map and its exact-file rights.
 
 ## Editorial sequence
 
 1. Complete browser and published-site checks for the current stops, including mobile layout, remote image loading, zoom, full screen, keyboard access, and source links.
 2. Add a geographic locator only after its exact geographic image or layer and any underlying data meet the project's public-domain-or-CC0, zero-fee rule. A text place label remains available without a locator.
-3. Add new historical stops in chronological groups. Each stop needs an event or period, an eligible map image in the frame, an accessible image description, narrative, map-reading guidance, limitations, event and map dates, and visible credit.
+3. Add new historical stops in chronological groups. Each needs a sourced event or period, accessible frame image description, geographic context, limitations, dates, and source links. A stop may display the original placeholder until an exact public-domain or CC0 map image has cleared review; map-backed stops also need map-reading guidance and visible file credit.
 4. Build the companion Jupyter Book and JupyterLite notebooks around cleared primary documents or separately cleared datasets. The StoryMap should link to each companion chapter or notebook only when it exists.
 
 ## Candidate periods from the supplied chronology
 
-These are **research leads, not published timeline claims**. A topic may become a stop only after its event details are checked against reliable primary or scholarly sources and a specific free public-domain or CC0 map file is cleared. An event without such a map can appear as linked context instead.
+The table inventories published narrative topics alongside further research leads. An event may become a narrative stop after its details are checked against primary or scholarly sources. A map image may be displayed only after its exact free public-domain or CC0 file is cleared; other stops use the original placeholder.
 
 | Period | Candidate subjects for map and source search |
 | --- | --- |
@@ -21,11 +21,11 @@ These are **research leads, not published timeline claims**. A topic may become 
 | Mid and late twentieth century | 1957 and 1968 influenza; the seventh cholera pandemic; 1976 Ebola; HIV/AIDS and unequal access to care and treatment. |
 | 2000s onward | SARS, 2009 H1N1, MERS, West African and Kivu Ebola, Zika, Yemen cholera, COVID-19, mpox, dengue, Marburg, U.S. measles resurgence, and later outbreaks. |
 
-Historical causation and figures need special care. The causes and death estimates of many ancient outbreaks are uncertain; the pathogen behind the sixteenth-century cocoliztli epidemics and the cause of the 1889–1890 respiratory pandemic should also be presented as debated, not settled. Recent outbreak counts and elimination-status claims can change; no 2025–2026 figures from the supplied chronology are included in the prototype. The [December 4, 2026 CDC measles page](https://www.cdc.gov/measles/data-research/) confirms a dated U.S. case snapshot and loss of elimination status; the [OWID historical chart](https://ourworldindata.org/grapher/number-of-measles-cases) is a separate, incomplete-through-November-24 time series. Neither supplies a cleared map image for the current stop; the separate public-domain [CDC PHIL 1971–1975 measles map](https://wwwn.cdc.gov/phil/Details.aspx?pid=30064) is used for the historical surveillance stop. Consult current official outbreak records again when drafting a modern stop. For the 1377 Ragusa decree, a [historical review indexed by PubMed](https://pubmed.ncbi.nlm.nih.gov/11624707/) provides a more relevant citation than the supplied JAMA link, which concerns a 2026 hantavirus event.
+Historical causation and figures need special care. The causes and death estimates of many ancient outbreaks are uncertain; the pathogen behind cocoliztli and the 1889–1890 respiratory pandemic should be presented as debated. Recent outbreak counts can change. The new 2026 measles stop cites the [CDC's November 17, 2026 statement](https://www.cdc.gov/media/releases/2026/loss-of-usmeasles-elimination-status.html) without importing a current map, chart, dataset, or case total. The older [CDC PHIL 1971–1975 measles map](https://wwwn.cdc.gov/phil/Details.aspx?pid=30064) is a separate historical surveillance stop. Consult current official outbreak records again when updating any modern stop.
 
 The [dengue source review](REFERENCES.md#dengue-surveillance-and-map-source-review) records CDC's 2010–2025 historical surveillance page, the Think Global Health tracker, Wikimedia Commons' dengue discovery categories, and OpenDengue. The OpenDengue site and Figshare dataset are CC BY 4.0, and no exact public-domain or CC0 dengue map has been cleared for this prototype. No dengue data, graphic, or map is incorporated.
 
-The [Africa Commons category review](REFERENCES.md#africa-infectious-disease-map-review) identified an exact public-domain CDC Ebola distribution file for possible later use, but its legend, period, and source context still need checking. [McDow's HIV history](https://origins.osu.edu/article/century-hiv-world-aids-day-africa-actup-unaids) and [Ngom and colleagues' outbreak-analysis preprint](https://www.researchsquare.com/article/rs-2487921/v1) are reading leads; neither authorizes copying its maps or figures.
+The [Africa Commons category review](REFERENCES.md#africa-infectious-disease-map-review) documents an exact public-domain CDC Ebola distribution file now displayed at the 1976 stop as a 2010 retrospective map. [McDow's HIV history](https://origins.osu.edu/article/century-hiv-world-aids-day-africa-actup-unaids) and [Ngom and colleagues' outbreak-analysis preprint](https://www.researchsquare.com/article/rs-2487921/v1) are reading leads; neither authorizes copying its maps or figures.
 
 ## Map acceptance checklist
 

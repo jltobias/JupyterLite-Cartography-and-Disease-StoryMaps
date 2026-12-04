@@ -32,6 +32,7 @@
     const found = stops.findIndex(stop => stop.id === requested);
     active = found < 0 ? 0 : found;
     const stop = stops[active];
+    const pending = Boolean(stop.map.pending);
     if (found < 0) history.replaceState(null, "", `#${stop.id}`);
     document.title = `${stop.title} | Cartography and Disease`;
     addText("story-era", `${stop.year}  /  ${stop.era}`);
@@ -41,14 +42,18 @@
     addText("story-reading", stop.reading);
     addText("story-limits", stop.limits);
     addText("story-context", stop.context);
+    addText("event-heading", pending ? "The event or period" : "The event and the map");
+    addText("reading-heading", pending ? "Spatial perspective" : "Reading this map");
+    addText("sources-heading", pending ? "Sources and map search" : "Sources and map rights");
+    addText("map-kind", pending ? "MAP SOURCE PENDING" : "HISTORICAL MAP");
     addText("map-title", stop.map.title);
     addText("map-caption", stop.map.alt);
-    addText("map-credit", `${stop.map.creator} · ${stop.mapDate} · ${stop.map.rights} · Image shown without edits.${stop.map.creditNote ? ` ${stop.map.creditNote}` : ""}`);
+    addText("map-credit", pending ? `${stop.map.creator} · ${stop.map.rights} · Original placeholder; no historical map reproduced.` : `${stop.map.creator} · ${stop.mapDate} · ${stop.map.rights} · Image shown without edits.${stop.map.creditNote ? ` ${stop.map.creditNote}` : ""}`);
     addText("stop-position", `${active + 1} of ${stops.length}`);
 
     const facts = $("story-facts");
     facts.replaceChildren();
-    [["Place", stop.place], ["Event / period", stop.eventDate], ["Map date", stop.mapDate]].forEach(([name, value]) => {
+    [["Place", stop.place], ["Event / period", stop.eventDate], [pending ? "Map status" : "Map date", stop.mapDate]].forEach(([name, value]) => {
       const dt = document.createElement("dt"); dt.textContent = name;
       const dd = document.createElement("dd"); dd.textContent = value;
       facts.append(dt, dd);
@@ -59,7 +64,10 @@
     const source = $("map-original");
     source.href = stop.map.file;
     source.textContent = stop.map.sourceLabel || "Open source file ↗";
-    source.setAttribute("aria-label", `Open source file and rights for ${stop.map.title}`);
+    source.setAttribute("aria-label", pending ? `Open research source for ${stop.title}` : `Open source file and rights for ${stop.map.title}`);
+    stage.closest(".map-panel").classList.toggle("pending", pending);
+    stage.tabIndex = pending ? -1 : 0;
+    stage.setAttribute("aria-label", pending ? "Original map-pending placeholder; no disease geography shown" : "Pan and zoom historical map image");
 
     resetView();
     message.hidden = false;
@@ -70,7 +78,7 @@
     image.onerror = () => {
       image.style.opacity = "0";
       message.replaceChildren(document.createTextNode("The image could not load here. "));
-      addLink(message, "Open the verified source file ↗", stop.map.file);
+      addLink(message, pending ? "Open the research source ↗" : "Open the verified source file ↗", stop.map.file);
       message.hidden = false;
     };
     image.src = stop.map.image;
@@ -89,6 +97,7 @@
     const button = document.createElement("button");
     button.type = "button";
     button.className = "timeline-stop";
+    if (stop.map.pending) button.classList.add("pending");
     button.innerHTML = `<span class="timeline-year"></span><span class="timeline-dot" aria-hidden="true"></span><span class="timeline-name"></span>`;
     button.querySelector(".timeline-year").textContent = stop.year;
     button.querySelector(".timeline-name").textContent = stop.title;
@@ -96,7 +105,7 @@
     button.addEventListener("click", () => navigate(i));
     timeline.append(button);
   });
-  addText("timeline-count", `${stops.length} map stops`);
+  addText("timeline-count", `${stops.length} stops · ${stops.filter(stop => !stop.map.pending).length} maps · ${stops.filter(stop => stop.map.pending).length} map searches`);
   $("prev-stop").addEventListener("click", () => navigate(active - 1));
   $("next-stop").addEventListener("click", () => navigate(active + 1));
   $("zoom-in").addEventListener("click", () => changeZoom(1.35));
@@ -111,9 +120,9 @@
     $("fullscreen-map").textContent = full ? "Exit full screen" : "Full screen ⛶";
     $("fullscreen-map").setAttribute("aria-label", full ? "Exit full screen" : "View map full screen");
   });
-  stage.addEventListener("wheel", e => { e.preventDefault(); changeZoom(e.deltaY < 0 ? 1.15 : 1 / 1.15); }, {passive:false});
+  stage.addEventListener("wheel", e => { if (stops[active].map.pending) return; e.preventDefault(); changeZoom(e.deltaY < 0 ? 1.15 : 1 / 1.15); }, {passive:false});
   stage.addEventListener("pointerdown", e => {
-    if (e.target.closest("button, a") || zoom === 1) return;
+    if (stops[active].map.pending || e.target.closest("button, a") || zoom === 1) return;
     drag = { x:e.clientX - offsetX, y:e.clientY - offsetY };
     stage.setPointerCapture(e.pointerId);
     stage.classList.add("dragging");
@@ -123,6 +132,7 @@
   stage.addEventListener("pointerup", endDrag);
   stage.addEventListener("pointercancel", endDrag);
   stage.addEventListener("keydown", e => {
+    if (stops[active].map.pending) return;
     if (e.key === "+" || e.key === "=") { e.preventDefault(); changeZoom(1.35); }
     if (e.key === "-") { e.preventDefault(); changeZoom(1 / 1.35); }
     if (e.key === "0") { e.preventDefault(); resetView(); }

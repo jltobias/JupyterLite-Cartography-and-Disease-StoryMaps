@@ -10,11 +10,11 @@
 
 ## Explore
 
-The StoryMap prototype files are in this repository and can be previewed from a local checkout. The GitHub Pages URL is linked above; its availability has not yet been verified. Other experiences remain linked to their descriptions until they are built. The [live Ebola StoryMap](https://jltobias.github.io/JupyterLite-Ebola-1976-2026-StoryMaps/#nzara-1976) shows the visual style and navigation that inspired this original implementation.
+The StoryMap prototype is published through [GitHub Pages](https://github.com/jltobias/JupyterLite-Cartography-and-Disease-StoryMaps/actions/workflows/deploy-pages.yml) at the link above and can also be previewed from a local checkout. Other experiences remain linked to their descriptions until they are built. The [live Ebola StoryMap](https://jltobias.github.io/JupyterLite-Ebola-1976-2026-StoryMaps/#nzara-1976) shows the visual style and navigation that inspired this original implementation.
 
 | Experience | Open now | Project status |
 | --- | --- | --- |
-| 🗺️ StoryMap and timeline | [Open Prototype StoryMap](https://jltobias.github.io/JupyterLite-Cartography-and-Disease-StoryMaps/storymap/) · [prototype source](storymap/index.html) | Eight-stop prototype; public URL not yet verified |
+| 🗺️ StoryMap and timeline | [Open Prototype StoryMap](https://jltobias.github.io/JupyterLite-Cartography-and-Disease-StoryMaps/storymap/) · [prototype source](storymap/index.html) | Eight-stop prototype; Pages deployment succeeded |
 | 📖 Jupyter Book | [Book outline](#jupyter-book) · [live Ebola book example](https://jltobias.github.io/JupyterLite-Ebola-1976-2026-StoryMaps/book/) | Planned |
 | 💻 JupyterLite Lab with notebooks | [Lab outline](#jupyterlite-lab-and-notebooks) · [live Ebola lab example](https://jltobias.github.io/JupyterLite-Ebola-1976-2026-StoryMaps/lab/lab/index.html) | Planned |
 | 🧭 2D maps | [Map collection](#2d-maps) · [eight map credits](#prototype-image-credits) | Eight cleared images in the prototype |
@@ -135,4 +135,4 @@ The [full bibliography and asset ledger](REFERENCES.md) records publication deta
 
 ## Project status
 
-The introduction, source register, and eight-stop StoryMap prototype are in the repository. Browser verification and public deployment of the prototype remain to be completed. Jupyter Book, JupyterLite Lab, and additional map and media experiences will be linked from **Explore** after their pages are built and verified.
+The introduction, source register, and eight-stop StoryMap prototype are in the repository. The [GitHub Pages deployment workflow](https://github.com/jltobias/JupyterLite-Cartography-and-Disease-StoryMaps/actions/workflows/deploy-pages.yml) completed successfully; browser verification of the published experience remains to be completed. Jupyter Book, JupyterLite Lab, and additional map and media experiences will be linked from **Explore** after their pages are built and verified.

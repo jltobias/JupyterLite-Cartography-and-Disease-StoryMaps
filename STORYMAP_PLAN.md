@@ -1,6 +1,6 @@
 # StoryMap expansion plan
 
-The [35-stop prototype](storymap/index.html#athens-430-bce) demonstrates the layout, navigation, map frame, interpretation, and source credit for one outbreak or period per stop. Nine stops have verified map images; 26 have researched narratives and an original placeholder. The [README](README.md#prototype-image-credits) and [REFERENCES](REFERENCES.md#prototype-map-attributions) record each displayed map and its exact-file rights.
+The [41-stop prototype](storymap/index.html#athens-430-bce) demonstrates the layout, navigation, map frame, interpretation, and source credit for one outbreak or period per stop. Nine stops have verified map images; 32 have researched narratives and an original placeholder. The [README](README.md#prototype-image-credits) and [REFERENCES](REFERENCES.md#prototype-map-attributions) record each displayed map and its exact-file rights.
 
 ## Editorial sequence
 
@@ -12,6 +12,8 @@ The [35-stop prototype](storymap/index.html#athens-430-bce) demonstrates the lay
 ## Candidate periods from the supplied chronology
 
 The table inventories published narrative topics alongside further research leads. An event may become a narrative stop after its details are checked against primary or scholarly sources. A map image may be displayed only after its exact free public-domain or CC0 file is cleared; other stops use the original placeholder.
+
+Daniel Rosenberg and Anthony Grafton's [*Cartographies of Time*](https://rarebooks.blogs.princeton.edu/2009/11/cartographies-of-time-a-histor/) is a design reference for the timeline. The current navigation spaces stops evenly for readability while ordering them chronologically; the StoryMap explicitly says that spacing is not elapsed time. Event dates and dates of later map production remain separate. Any future proportional time view should preserve access to densely clustered modern stops without implying equal historical evidence across periods. The book's copyrighted illustrations are not used.
 
 | Period | Candidate subjects for map and source search |
 | --- | --- |

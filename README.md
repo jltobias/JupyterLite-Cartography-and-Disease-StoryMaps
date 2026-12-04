@@ -2,17 +2,19 @@
 
 ![Conceptual illustration combining an imagined archival map, plotted marks, and modern geographic grids. It is decorative artwork, not a disease map or geographic dataset.](assets/cartography-disease-splash.png)
 
+[**Open the Prototype StoryMap ↗**](https://jltobias.github.io/JupyterLite-Cartography-and-Disease-StoryMaps/storymap/)
+
 *Original conceptual splash artwork generated for this project in December 2026. It reproduces no historical map or dataset. [Prompt and provenance](assets/SPLASH_PROMPT.md). To the extent rights exist in the generated image, this project releases it under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).*
 
 **Map rule:** The project will use only exact map files verified as public domain or CC0 and free to access, display, and reuse. Any map with possible copyright, fees, or unclear terms is excluded. See the [source and reuse policy](#source-and-reuse-policy).
 
 ## Explore
 
-The StoryMap prototype files are in this repository and can be previewed from a local checkout. A public StoryMap URL will be added after GitHub Pages is configured and verified. Other experiences remain linked to their descriptions until they are built. The [live Ebola StoryMap](https://jltobias.github.io/JupyterLite-Ebola-1976-2026-StoryMaps/#nzara-1976) shows the visual style and navigation that inspired this original implementation.
+The StoryMap prototype files are in this repository and can be previewed from a local checkout. The GitHub Pages URL is linked above; its availability has not yet been verified. Other experiences remain linked to their descriptions until they are built. The [live Ebola StoryMap](https://jltobias.github.io/JupyterLite-Ebola-1976-2026-StoryMaps/#nzara-1976) shows the visual style and navigation that inspired this original implementation.
 
 | Experience | Open now | Project status |
 | --- | --- | --- |
-| 🗺️ StoryMap and timeline | [Prototype source](storymap/index.html) · [StoryMap design](#storymap-and-timeline) | Eight-stop prototype; public deployment pending |
+| 🗺️ StoryMap and timeline | [Open Prototype StoryMap](https://jltobias.github.io/JupyterLite-Cartography-and-Disease-StoryMaps/storymap/) · [prototype source](storymap/index.html) | Eight-stop prototype; public URL not yet verified |
 | 📖 Jupyter Book | [Book outline](#jupyter-book) · [live Ebola book example](https://jltobias.github.io/JupyterLite-Ebola-1976-2026-StoryMaps/book/) | Planned |
 | 💻 JupyterLite Lab with notebooks | [Lab outline](#jupyterlite-lab-and-notebooks) · [live Ebola lab example](https://jltobias.github.io/JupyterLite-Ebola-1976-2026-StoryMaps/lab/lab/index.html) | Planned |
 | 🧭 2D maps | [Map collection](#2d-maps) · [eight map credits](#prototype-image-credits) | Eight cleared images in the prototype |

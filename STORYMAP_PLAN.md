@@ -1,6 +1,6 @@
 # StoryMap expansion plan
 
-The [41-stop prototype](storymap/index.html#athens-430-bce) demonstrates the layout, navigation, map frame, interpretation, and source credit for one outbreak or period per stop. Thirteen stops have verified map images; 28 have researched narratives and an original placeholder. Sixteen stops have dated, sourced case or death figures. The [README](README.md#prototype-image-credits) and [REFERENCES](REFERENCES.md#prototype-map-attributions) record each displayed map and its exact-file rights. The [image-candidate review](IMAGE_CANDIDATES.md) lists CC-licensed context illustrations and map leads for the placeholder stops.
+The [42-stop prototype](storymap/index.html#athens-430-bce) demonstrates the layout, navigation, map frame, interpretation, and source credit for one outbreak or period per stop. Thirteen stops have verified map images; 29 have researched narratives and an original placeholder. Sixteen stops have dated, sourced case or death figures. The [README](README.md#prototype-image-credits) and [REFERENCES](REFERENCES.md#prototype-map-attributions) record each displayed map and its exact-file rights. The [image-candidate review](IMAGE_CANDIDATES.md) lists CC-licensed context illustrations and map leads for the placeholder stops.
 
 ## Editorial sequence
 
@@ -19,11 +19,18 @@ Daniel Rosenberg and Anthony Grafton's [*Cartographies of Time*](https://rareboo
 
 | Period | Candidate subjects for map and source search |
 | --- | --- |
-| Before 1798 | Hippocratic environmental thought as context; ancient and medieval epidemic accounts (Athens, Perinthus, Jian'an, the Antonine and Cyprian outbreaks, the Justinianic plague, the Japanese smallpox epidemic, the Black Death and *Pestis Secunda*); Ragusa's 1377 isolation decree; plague in Bari and other seventeenth-century cities; smallpox and the Columbian Exchange; Philadelphia yellow fever. |
-| Nineteenth century | Successive cholera pandemics; plague spread; smallpox and measles outbreaks; the 1889–1890 respiratory pandemic. |
+| Before 1798 | Hippocratic environmental thought as context; ancient and medieval epidemic accounts (Athens, Perinthus, Jian'an, the Antonine and Cyprian outbreaks, the Justinianic plague, the Japanese smallpox epidemic, medieval English leprosy institutions, the Black Death and *Pestis Secunda*); Ragusa's 1377 isolation decree; plague in Bari and other seventeenth-century cities; smallpox and the Columbian Exchange; Philadelphia yellow fever. |
+| Nineteenth century | Successive cholera pandemics; the third plague pandemic; smallpox and measles outbreaks; the 1889–1890 respiratory pandemic. |
 | Early twentieth century | 1916 polio; 1918 influenza; typhus; regional mortality atlases. |
 | Mid and late twentieth century | 1957 and 1968 influenza; the seventh cholera pandemic; 1976 Ebola and Philadelphia Legionnaires' disease; HIV/AIDS and unequal access to care and treatment. |
-| 2000s onward | SARS, 2009 H1N1, MERS, West African and Kivu Ebola, Zika, Yemen cholera, COVID-19, mpox, dengue, Marburg, U.S. measles resurgence, and later outbreaks. |
+| 2000s onward | West Nile virus, 2001 anthrax letters, SARS, mumps and pertussis outbreaks, 2009 H1N1, MERS, West African and Kivu Ebola, Zika, Yemen cholera, COVID-19, mpox, dengue, Marburg, U.S. measles resurgence, and later outbreaks. |
+
+
+**Second-millennium draft chronology audit (December 9, 2026).** The submitted outbreak table is a topic list, not a source for stop totals. [Historic England](https://historicengland.org.uk/research/inclusive-heritage/disability-history/1050-1485/time-of-leprosy/) describes medieval English leper houses with care and continuing community contact; do not present leprosy as one 11th-to-14th-century epidemic or every house as strict isolation. The documented [1377 Ragusa decree](https://doi.org/10.1016/j.jinf.2004.03.002) specified thirty days; the draft conflates that rule with later forty-day practice.
+
+The cited figure of 56 million for the Americas is a [model of total Indigenous population loss from 1492 to 1600](https://doi.org/10.1016/j.quascirev.2018.12.004), not deaths from smallpox alone or from the 1520 Mexico outbreak. [Ancient DNA at one Oaxaca cemetery](https://doi.org/10.1038/s41559-017-0446-6) makes *Salmonella enterica* Paratyphi C a plausible contributor to the 1545 cocoliztli crisis there, not a diagnosis for both epidemics everywhere. The 1889 respiratory pandemic's agent remains unsettled; the [CDC 1918 history](https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1918-commemoration/1918-pandemic-history.htm) supports about one-third of the world infected and at least 50 million deaths.
+
+A chronology ending in 2000 should still include the [seventh cholera pandemic, which began in 1961](https://journals.asm.org/doi/10.1128/microbiolspec.poh-0012-2015). The [1981 CDC report](https://www.cdc.gov/mmwr/preview/mmwrhtml/june_5.htm) marks early U.S. recognition of AIDS, not the origin of HIV; the pandemic continues beyond the second millennium. Do not transfer undated or wide-ranging death estimates from the draft into stop facts. No map, graphic, or dataset is supplied or cleared by that table.
 
 **New cholera-map leads (December 2026).** Consider distinct narrative stops for [Copenhagen's 1711 plague and 1853 cholera](REFERENCES.md#copenhagen-plague-and-cholera-historical-map-lead) and [New York's 1832 cholera outbreak](REFERENCES.md#new-york-public-library-and-1832-cholera-map-leads). The Copenhagen paper's c. 1700 city map is not a plague-distribution map; its 1853 map shows neighborhood deaths. NYPL's 1833 frontispiece maps the 1832 New York outbreak. The [image-candidate register](IMAGE_CANDIDATES.md#historical-map-leads-for-possible-new-stops) records exact-file rights and the outstanding provenance or download checks. Do not place either map at the existing 1854 Soho stop.
 

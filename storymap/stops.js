@@ -28,7 +28,7 @@ window.STORYMAP_STOPS = [
     limits: "A sanitary map is not a modern case-location dataset. The image alone cannot establish the cause of the epidemic or show every person's exposure.",
     context: "City surveys broadened disease cartography beyond isolated case dots. They documented how investigators connected infrastructure, environment, and urban health.",
     map: { title: "Sanitary map of New Orleans", creator: "Sanitary Commission of New Orleans", image: "https://upload.wikimedia.org/wikipedia/commons/d/d2/65030340R_page_261_1853_Sanitary_map_of_New_Orleans.png", file: "https://commons.wikimedia.org/wiki/File:65030340R_page_261_1853_Sanitary_map_of_New_Orleans.png", rights: "Public domain", alt: "A mid-nineteenth-century sanitary map of New Orleans published with a report on the 1853 yellow-fever epidemic." },
-    sources: [{label:"Report of the Sanitary Commission of New Orleans on the epidemic yellow fever of 1853 (1854)",url:"https://collections.nlm.nih.gov/catalog/nlm:nlmuid-65030340R-bk"},{label:"Exact Commons image and public-domain notice",url:"https://commons.wikimedia.org/wiki/File:65030340R_page_261_1853_Sanitary_map_of_New_Orleans.png"}]
+    sources: [{label:"Sanitary Commission of New Orleans, Report on the epidemic yellow fever of 1853 (1854)",url:"https://collections.nlm.nih.gov/catalog/nlm:nlmuid-65030340R-bk"},{label:"Exact Commons image and public-domain notice",url:"https://commons.wikimedia.org/wiki/File:65030340R_page_261_1853_Sanitary_map_of_New_Orleans.png"}]
   },
   {
     id: "snow-1854", year: "1854", era: "Outbreak investigation", title: "Cholera in Soho", place: "London, England", eventDate: "1854 outbreak", mapDate: "1854–1855 map and publication",
@@ -38,7 +38,7 @@ window.STORYMAP_STOPS = [
     limits: "The map is one piece of Snow's evidence. It does not identify every exposure or prove causation by proximity alone; his interviews and comparisons of water supplies matter too.",
     context: "Snow's work helped establish the value of combining field investigation with spatial display. The outbreak was in 1854, while accounts and map versions circulated in subsequent publications.",
     map: { title: "John Snow's Soho cholera map", creator: "John Snow", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Snow-cholera-map-1.jpg/1280px-Snow-cholera-map-1.jpg", file: "https://commons.wikimedia.org/wiki/File:Snow-cholera-map-1.jpg", rights: "Public domain", alt: "John Snow's Soho street map showing cholera deaths as small bars and the locations of water pumps." },
-    sources: [{label:"Snow, On the mode of communication of cholera, second edition (1855)",url:"https://wellcomecollection.org/works/uqa27qrt"},{label:"Exact Commons map image and public-domain notice",url:"https://commons.wikimedia.org/wiki/File:Snow-cholera-map-1.jpg"}]
+    sources: [{label:"Snow, On the mode of communication of cholera, second edition (1855)",url:"https://wellcomecollection.org/works/uqa27qrt"},{label:"Steven Johnson, The Ghost Map (2006), secondary history",url:"https://www.penguinrandomhouse.com/books/295522/the-ghost-map-by-steven-johnson/9781101158531/"},{label:"Exact Commons map image and public-domain notice",url:"https://commons.wikimedia.org/wiki/File:Snow-cholera-map-1.jpg"}]
   },
   {
     id: "tuberculosis-1901", year: "1901", era: "Mortality and inequality", title: "Consumption in Washington", place: "Washington, D.C., United States", eventDate: "Year ended June 30, 1901", mapDate: "1901 map",

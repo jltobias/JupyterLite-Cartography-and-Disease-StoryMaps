@@ -229,11 +229,11 @@
       ]
     },
     "ebola-1976": {
-      note: "Research context: the two original field reports document distinct outbreaks and healthcare-associated transmission; a later geographic compilation cannot make unsurveyed locations disease-free.",
+      note: "Research context: the two original field reports document distinct outbreaks and healthcare-associated transmission. Mylne et al. (2014) retrospectively reconstruct their geographic spread; its mapped clusters have varying location precision and cannot make unsurveyed locations disease-free.",
       papers: [
         ["WHO/International Commission (1978), Ebola in Zaire, 1976", "https://pubmed.ncbi.nlm.nih.gov/307456/"],
         ["WHO/International Study Team (1978), Ebola in Sudan, 1976", "https://pubmed.ncbi.nlm.nih.gov/307455/"],
-        ["Geographic database of historical Ebola outbreaks (2015)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4432636/"]
+        ["Mylne et al. (2014), geographic spread of past Ebola outbreaks", "https://doi.org/10.1038/sdata.2014.42"]
       ]
     },
     "hiv-aids-1981": {

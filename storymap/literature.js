@@ -112,8 +112,9 @@
       ]
     },
     "seaman-1798": {
-      note: "Research context: analyses of Seaman's maps place his case and waste-site comparison in early medical cartography; their spatial correlation did not establish the cause of yellow fever.",
+      note: "Research context: analyses of Seaman's maps place his case and waste-site comparison in early medical cartography; their spatial correlation did not establish the cause of yellow fever. Barrett (2000) describes documentary evidence of an earlier, reported 1792 world disease map by Finke, not an extant image for this stop.",
       papers: [
+        ["Barrett (2000), Finke's reported 1792 world disease map", "https://doi.org/10.1016/S0277-9536(99)00344-5"],
         ["Koch (2022), disease mapping and innovation", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9214317/"],
         ["1831: the map that launched the idea of global health (2014)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4258784/"],
         ["Welcome to the revolution: democratization of spatial-temporal data (2021)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8276016/"]
@@ -176,6 +177,7 @@
     "influenza-1918": {
       note: "Research context: comparative mortality studies show large geographic variation, while analyses of U.S. cities connect intervention timing with different epidemic curves. Global totals are modeled estimates.",
       papers: [
+        ["Patterson and Pyle (1991), geography and mortality of the pandemic", "https://pubmed.ncbi.nlm.nih.gov/2021692/"],
         ["Markel et al. (2007), interventions in 43 U.S. cities", "https://pubmed.ncbi.nlm.nih.gov/17684187/"],
         ["Public health interventions and epidemic intensity in 17 cities (2007)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC1849867/"],
         ["Reassessing global 1918 influenza mortality (2018)", "https://doi.org/10.1093/aje/kwy191"]

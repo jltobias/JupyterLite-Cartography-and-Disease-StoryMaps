@@ -16,6 +16,24 @@ window.STORYMAP_IMAGES = {
     alt: "Title page of Mathew Carey's 1793 account of the Philadelphia yellow-fever epidemic.",
     rights: "Public domain in the United States"
   }],
+  "smallpox-eradication-1970s": [{
+    title: "Smallpox eradication programme leaders at CDC", filename: "CDC PHIL 7079",
+    image: "https://wwwn.cdc.gov/phil/PHIL_Images/20050324/564e1f4065ab47fbab863d252fb1fbcf/7079_lores.jpg",
+    file: "https://wwwn.cdc.gov/phil/Details.aspx?pid=7079",
+    creator: "U.S. Centers for Disease Control and Prevention", date: "1980", kind: "Programme photograph",
+    context: "J. Donald Millar, William H. Foege, and J. Michael Lane read the news of global eradication at CDC. This 1980 image marks the programme's outcome; it does not show field vaccination or a disease location.",
+    alt: "Three former global smallpox eradication programme directors reading news of eradication at CDC in 1980.",
+    rights: "Public domain; CDC PHIL item 7079"
+  }],
+  "legionnaires-philadelphia-1976": [{
+    title: "Joseph McDade and Charles C. Shepard at CDC", filename: "CDC PHIL 3546",
+    image: "https://wwwn.cdc.gov/phil/PHIL_Images/3546/3546_lores.jpg",
+    file: "https://wwwn.cdc.gov/phil/Details.aspx?pid=3546",
+    creator: "CDC / Betty Partin", date: "1977", kind: "Laboratory photograph",
+    context: "McDade (left) and Shepard worked on identifying the bacterium after the 1976 Philadelphia outbreak. This is a 1977 photograph, not an image of the convention or exposure site.",
+    alt: "CDC scientists Joseph McDade and Charles Shepard photographed in a laboratory in 1977.",
+    rights: "Public domain; CDC PHIL item 3546"
+  }],
   "influenza-1918": [{
     title: "Treating an influenza patient, U.S. Naval Hospital, New Orleans", filename: "Treating an Influenza patient at Navl Hospital New Orleans, 1918.jpg",
     image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Treating_an_Influenza_patient_at_Navl_Hospital_New_Orleans%2C_1918.jpg/1280px-Treating_an_Influenza_patient_at_Navl_Hospital_New_Orleans%2C_1918.jpg",

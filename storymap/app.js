@@ -45,7 +45,7 @@
       ["Figures and media rights", [
         ...figureSources(stop),
         ...(!stop.map.pending ? [{label:`Map: ${stop.map.title} (${stop.map.rights})`,url:stop.map.rightsSource || stop.map.file}] : []),
-        ...(imagesByStop[stop.id] || []).map(entry => ({label:`Image: ${entry.title} (${entry.rights})`,url:`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(entry.filename)}`})),
+        ...(imagesByStop[stop.id] || []).map(entry => ({label:`Image: ${entry.title} (${entry.rights})`,url:entry.file || `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(entry.filename)}`})),
         ...(videosByStop[stop.id] || []).map(entry => ({label:`Video: ${entry.title}`,url:entry.rightsUrl || `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(entry.filename)}`}))
       ]],
       ["Related external datasets", (datasetsByStop[stop.id] || []).map(entry => ({label:entry.title, url:entry.url}))]
@@ -149,7 +149,7 @@
       note(caption, `${entry.kind} · ${entry.context}`);
       note(caption, `${entry.creator} · ${entry.date} · ${entry.rights} · No edits.`);
       const link = document.createElement("p");
-      addLink(link, "Open exact image and rights ↗", `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(entry.filename)}`);
+      addLink(link, "Open exact image and rights ↗", entry.file || `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(entry.filename)}`);
       caption.append(link);
       img.onerror = () => {
         img.remove();

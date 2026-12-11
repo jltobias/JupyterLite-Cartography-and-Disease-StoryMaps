@@ -2,6 +2,46 @@
 (() => {
   "use strict";
   const literature = {
+    "marseille-plague-1720": {
+      note: "Research context: city first-wave and regional 1720–1722 mortality estimates refer to different populations and periods. Diffusion reconstructions depend on uneven local archives.",
+      papers: [
+        ["Signoli et al., demographic and spatial diffusion study of the 1720 plague", "https://www.persee.fr/doc/acths_0000-0001_2002_act_125_3_4819"],
+        ["PLOS ONE (2026), Marseille plague and migration in Martigues", "https://doi.org/10.1371/journal.pone.0346747"],
+        ["Humanimals: a socio-ecological reading of the Marseille plague", "https://doi.org/10.1111/1754-0208.12994"]
+      ]
+    },
+    "cholera-second-1832": {
+      note: "Research context: Brigham's 1832 city dates are historical observations used by later epidemiologists. They neither prove transmission paths nor supply a full pandemic denominator.",
+      papers: [
+        ["Chan, Tuite & Fisman (2013), historical epidemiology of the second cholera pandemic", "https://doi.org/10.1371/journal.pone.0072498"],
+        ["Koch (2014), the 1831 and 1832 cholera maps and global health", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4258784/"],
+        ["Brigham (1832), original treatise and folded map", "https://www.loc.gov/item/07025191/"]
+      ]
+    },
+    "hamburg-cholera-1892": {
+      note: "Research context: contemporary and later reports disagree on the exact number of cases. The Hamburg–Altona contrast provides strong historical evidence for filtration but is not a randomized comparison.",
+      papers: [
+        ["The Epidemiology of Enteric Fever and Cholera in Hamburg (1904)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5544960/"],
+        ["Public Health Reports (1895), dated Hamburg case and death tally", "https://stacks.cdc.gov/view/cdc/71478/cdc_71478_DS1.pdf#page=15"],
+        ["National Research Council, historical note on Hamburg and Altona filtration", "https://www.ncbi.nlm.nih.gov/books/NBK234165/"]
+      ]
+    },
+    "third-plague-hong-kong-1894": {
+      note: "Research context: plague activity in southwest China predates the 1894 Hong Kong epidemic. The bacteriological discovery and later port-city spread occupy different places and time windows.",
+      papers: [
+        ["Barbieri et al. (2021), Yersinia pestis: the Natural History of Plague", "https://doi.org/10.1128/cmr.00044-19"],
+        ["Reorganizing Hospital Space: the 1894 Plague Epidemic in Hong Kong", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10565080/"],
+        ["Lynteris, Visual Plague, historical study of plague photography", "https://pure.st-andrews.ac.uk/ws/portalfiles/portal/283017140/Lynteris_MIT_Press_Book_VisualPlague_cc.pdf#page=18"]
+      ]
+    },
+    "cholera-seventh-1961": {
+      note: "Research context: genomic reconstruction places precursor evolution before 1961, while historical surveillance dates the pandemic's recognized spread to that year. Modern annual burden estimates are not a cumulative pandemic tally.",
+      papers: [
+        ["Hu et al. (2016), Origins of the current seventh cholera pandemic", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5137724/"],
+        ["Weill et al. (2017), genomic history of the seventh cholera pandemic", "https://doi.org/10.1126/science.aad5901"],
+        ["WHO, historical cholera pandemic review", "https://iris.who.int/bitstream/handle/10665/66485/WHO_CDS_CSR_ISR_2000.1.pdf#page=43"]
+      ]
+    },
     "acre-intestinal-disease-1200s": {
       note: "Research context: archaeological parasite findings document infection at sampled latrines; a comparative medieval survey supplies context, not evidence for a citywide Acre outbreak.",
       papers: [
@@ -174,6 +214,14 @@
         ["Spatial structure of the 1916 poliomyelitis epidemic (2005)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC1473030/"]
       ]
     },
+    "varicella-new-york-1914-1926": {
+      note: "Research context: the 1914–1926 New York counts document repeated seasonal varicella waves. A later four-city study and pre-vaccine Copenhagen data support comparing epidemic timing across places; they do not extend the New York count or identify one continuous outbreak.",
+      papers: [
+        ["Rivers & Eldridge (1929), monthly New York City varicella reports, 1914–1926", "https://doi.org/10.1084/jem.49.6.899"],
+        ["Coleman (2016), historical varicella reports in four U.S. cities, 1924–1932", "https://doi.org/10.1177/2050312116658909"],
+        ["Metcalf et al. (2009), pre-vaccination Copenhagen childhood infection seasonality", "https://doi.org/10.1098/rspb.2009.1058"]
+      ]
+    },
     "influenza-1918": {
       note: "Research context: comparative mortality studies show large geographic variation, while analyses of U.S. cities connect intervention timing with different epidemic curves. Global totals are modeled estimates.",
       papers: [
@@ -215,6 +263,58 @@
         ["Measles and the modern history of vaccination (2019)", "https://doi.org/10.1177/0033354919826558"]
       ]
     },
+    "marburg-laboratories-1967": {
+      note: "Research context: WHO combines 29 German cases and 2 Yugoslav cases, with 7 deaths in Germany. A later review classifies 25 primary and 6 secondary infections; the later African outbreaks have separate case definitions and totals.",
+      papers: [
+        ["CDC (1975), historical MMWR review of the 1967 laboratory outbreaks", "https://stacks.cdc.gov/view/cdc/965/cdc_965_DS1.pdf#page=2"],
+        ["M?hlberger (2012), Forty-Five Years of Marburg Virus Research", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3497034/"],
+        ["WHO, Marburg virus disease fact sheet and historical outbreak table", "https://www.who.int/en/news-room/fact-sheets/detail/marburg-virus-disease"],
+        ["BMJ (1975), Marburg virus disease in South Africa and comparison with 1967", "https://www.bmj.com/content/bmj/4/5995/489.full.pdf#page=1"]
+      ]
+    },
+    "russian-typhus-1918": {note:"Historical estimates place deaths at roughly two to three million for 1918-1922; a 1923 report's 25-30 million estimated cases covers 1918-1921. Different windows and wartime underreporting prevent a single case-fatality calculation.",papers:[
+      ["Patterson (1993), Typhus and its control in Russia, 1870-1940", "https://www.cambridge.org/core/journals/medical-history/article/typhus-and-its-control-in-russia-18701940/0AF993E555D30A9F8DCD864F4DDD4344"],
+      ["JAMA (1923), Famine and the Incidence of Communicable Disease", "https://jamanetwork.com/journals/jama/article-abstract/234129"],
+      ["European Health Conference (1922), typhus in Russia, 1918-1921", "https://upload.wikimedia.org/wikipedia/commons/0/06/European_health_conference_held_at_Warsaw_from_March_20th_to_28th%2C_1922_%28IA_europeanhealthco00euro%29.pdf#page=52"],
+      ["Khmel et al. (2021), Typhus epidemic in Russia: results and lessons", "https://bulleten-nriph.ru/index.php/journal/en/article/view/1573"]]},
+    "san-francisco-plague-1900": {note:"The 1955 federal monograph gives 121 cases and 118 deaths for 1900-1904; a 1940 federal review gives 113 deaths. Historical mapping uses recorded case addresses, while quarantine policy also requires social-history context.",papers:[
+      ["Link (1955), A History of Plague in the United States", "https://stacks.cdc.gov/view/cdc/7576/cdc_7576_DS1.pdf#page=19"],
+      ["U.S. Public Health Reports (1900), original San Francisco investigation", "https://stacks.cdc.gov/view/cdc/66620/cdc_66620_DS1.pdf#page=1"],
+      ["UCSF, Mapping the plague in San Francisco's Chinatown", "https://humsci.ucsf.edu/news/mapping-plague-san-francisco%E2%80%99s-chinatown"],
+      ["Quarantine and Social Inequity (2004), historical public-health analysis", "https://jamanetwork.com/journals/jama/fullarticle/197753"]]},
+    "h5n1-hong-kong-1997": {note:"The 1997 outbreak comprised 18 confirmed human cases and six deaths. A case-control study linked illness to live-poultry exposure; poultry virus studies concern a different surveillance layer.",papers:[
+      ["CDC, 1997 H5N1 historical surveillance summary", "https://www.cdc.gov/bird-flu/avian-timeline/1960-1999.html"],
+      ["Mounts et al. (1999), case-control study of live-poultry exposure", "https://pubmed.ncbi.nlm.nih.gov/10395870/"],
+      ["Shortridge et al. (1998), characterization of poultry H5N1 viruses", "https://pubmed.ncbi.nlm.nih.gov/9878612/"],
+      ["Isolation of avian H5N1 viruses from humans, Hong Kong (1998)", "https://jamanetwork.com/journals/jama/fullarticle/187193"]]},
+    "mers-recognition-2012": {note:"The Saudi viral discovery and retrospectively confirmed Jordan hospital cluster are distinct investigations. Two confirmed fatal Jordan cases and eleven probable cases are not a worldwide 2012 tally.",papers:[
+      ["Zaki et al. (2012), isolation of a novel coronavirus in Saudi Arabia", "https://doi.org/10.1056/NEJMoa1211721"],
+      ["WHO (2013), MERS global summary and retrospective Jordan cluster", "https://www.who.int/publications/m/item/who-mers-global-summary-of-novel-coronavirus-infection-as-of-8-may-2013"],
+      ["ECDC (2013), Jordan hospital cluster review", "https://www.ecdc.europa.eu/sites/default/files/media/en/publications/Publications/RRA-ECDC-MERS-CoV-Sixth-update.pdf#page=5"],
+      ["WHO, MERS fact sheet and later camel reservoir evidence", "https://www.who.int/news-room/fact-sheets/detail/middle-east-respiratory-syndrome-coronavirus-%28mers-cov%29"]]},
+    "hondius-hantavirus-2026": {note:"WHO's July final total is 13 cases and three deaths. A later investigation reclassified cases as twelve confirmed and one probable; port calls and contact locations are not identical to infection sites.",papers:[
+      ["WHO (2026), dated outbreak investigation and contact tracing", "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON604"],
+      ["WHO (July 2026), final outbreak count", "https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-media-briefing---2-july-2026"],
+      ["Eurosurveillance (2026), multi-country investigation", "https://pubmed.ncbi.nlm.nih.gov/42318653/"],
+      ["ECDC, Andes virus cruise-ship outbreak summary", "https://www.ecdc.europa.eu/en/infectious-disease-topics/hantavirus-infection/surveillance-and-updates/andes-hantavirus-outbreak"]]},
+    "rift-valley-fever-egypt-1977": {
+      note: "Research context: about 18,000 official clinical cases and 598 deaths were reported in 1977. A larger retrospective illness estimate uses a different denominator. Spatial reviews and hydrology models were published later and do not provide a contemporaneous patient map.",
+      papers: [
+        ["Chamberlain, ed. (1980), contemporary report of Egypt's 1977 epidemic", "https://stacks.cdc.gov/view/cdc/58394/cdc_58394_DS1.pdf#page=148"],
+        ["Laughlin et al. (1979), spectrum of human illness in Egypt", "https://pubmed.ncbi.nlm.nih.gov/575446/"],
+        ["Systematic review of Rift Valley fever epidemiology, 1931-2014", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4522434/"],
+        ["Statistical model of Rift Valley fever activity in Egypt (2014)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3947558/"]
+      ]
+    },
+    "lassa-recognition-1969": {
+      note: "Research context: the original Nigerian hospital cluster comprised three nurses, two of whom died. The contemporaneous report separately describes a surviving laboratory investigator infected in the United States. Later serology suggests Lassa infection before recognition in 1969.",
+      papers: [
+        ["National Communicable Disease Center (1969), original Lassa virus report", "https://stacks.cdc.gov/view/cdc/798/cdc_798_DS1.pdf#page=1"],
+        ["Frame et al. (1970), original clinical and pathological account", "https://doi.org/10.4269/ajtmh.1970.19.670"],
+        ["Bond et al. (2013), historical cases and retrospective antibodies", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3583312/"],
+        ["McCormick et al. (1987), prospective epidemiology and ecology of Lassa fever", "https://doi.org/10.1093/infdis/155.3.437"]
+      ]
+    },
     "influenza-1968": {
       note: "Research context: analyses of the H3N2 pandemic show that mortality waves differed between countries and years, so a single 1968 snapshot cannot represent the entire pandemic.",
       papers: [
@@ -228,6 +328,31 @@
         ["Measles mortality in the United States, 1971-1975 (1980)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC1619577/"],
         ["Current status of measles in the United States (1971)", "https://pubmed.ncbi.nlm.nih.gov/5127073/"],
         ["Current status of measles in the United States, 1973-1977 (1978)", "https://pubmed.ncbi.nlm.nih.gov/659926/"]
+      ]
+    },
+    "screwworm-1972": {
+      note: "Research context: the USDA National Agricultural Library records 90,000 confirmed Texas livestock cases in 1972, not a U.S. total. Climate and control studies model the wider geography; the 1933-1934, 2016, and 2026 episodes are distinct.",
+      papers: [
+        ["USDA National Agricultural Library, 1972 outbreak account and period map", "https://www.nal.usda.gov/exhibits/speccoll/exhibits/show/stop-screwworms--selections-fr/1970-1975"],
+        ["Gutierrez, Ponti and Arias (2019), screwworm eradication, climate, and geography", "https://doi.org/10.1111/mve.12362"],
+        ["USDA National Agricultural Library, archival 1972 confirmed-case map record", "https://www.nal.usda.gov/exhibits/speccoll/items/show/7253"],
+        ["USDA APHIS, epidemiological investigation of the separate 2016 Florida Keys outbreak", "https://www.aphis.usda.gov/sites/default/files/nws-epi-report.pdf"]
+      ]
+    },
+    "smallpox-eradication-1970s": {
+      note: "Research context: field studies in West and Central Africa and Rajasthan describe active case finding and outbreak containment in different settings. Certification followed the last naturally occurring case; none of these sources supplies a single programme-wide case or death total.",
+      papers: [
+        ["Foege, Millar & Lane (1971), Selective epidemiologic control in smallpox eradication", "https://doi.org/10.1093/oxfordjournals.aje.a121325"],
+        ["Singh, Tomaszunas & White (1977), Smallpox eradication in Rajasthan, India", "https://pubmed.ncbi.nlm.nih.gov/21557/"],
+        ["The confirmation and maintenance of smallpox eradication (1980)", "https://doi.org/10.1056/NEJM198011273032204"]
+      ]
+    },
+    "legionnaires-philadelphia-1976": {
+      note: "Research context: the original field investigation compared hotel and nearby exposures but did not prove an environmental reservoir. Laboratory work identified a previously unrecognized bacterium after the outbreak; later retrospective counts should not be confused with the 1977 interim tally.",
+      papers: [
+        ["Fraser et al. (1977), Legionnaires' Disease—Description of an Epidemic of Pneumonia", "https://doi.org/10.1056/NEJM197712012972201"],
+        ["McDade, Shepard et al. (1977), Isolation of a Bacterium and Demonstration of Its Role in Other Respiratory Disease", "https://doi.org/10.1056/NEJM197712012972202"],
+        ["CDC (1977), Follow-up on Respiratory Illness—Philadelphia", "https://www.cdc.gov/mmwr/preview/mmwrhtml/00045731.htm"]
       ]
     },
     "ebola-1976": {
@@ -244,6 +369,15 @@
         ["Faria et al. (2014), early HIV-1 epidemic and spatial spread", "https://pubmed.ncbi.nlm.nih.gov/25278604/"],
         ["Direct evidence of HIV-1 diversity in Kinshasa by 1960 (2008)", "https://doi.org/10.1038/nature07390"],
         ["First Report of AIDS: retrospective surveillance account (2001)", "https://jamanetwork.com/journals/jama/fullarticle/1844153"]
+      ]
+    },
+    "rabies-china-1981": {
+      note: "Research context: 7,037 reported human cases is an annual 1981 China surveillance peak. Published maps of later years and aggregate province totals cannot be treated as a map of those 1981 cases; a separate death total is not established here.",
+      papers: [
+        ["Zhang and colleagues (2005), Human Rabies in China, 1950-2004", "https://wwwnc.cdc.gov/eid/article/11/12/04-0775_article"],
+        ["Human Rabies in China, 1960-2014: a descriptive epidemiological study (2016)", "https://doi.org/10.1371/journal.pntd.0004874"],
+        ["Analysis of Rabies in China: Transmission Dynamics and Control (2011)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3137549/"],
+        ["Neglected tropical diseases in China: progress towards elimination (2019)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6775666/"]
       ]
     },
     "polio-1988-2023": {
@@ -268,6 +402,68 @@
         ["Dawood et al. (2012), modeled first-year global H1N1 mortality", "https://pubmed.ncbi.nlm.nih.gov/22738893/"],
         ["Simonsen et al. (2013), GLaMOR global mortality model", "https://doi.org/10.1371/journal.pmed.1001558"],
         ["Information technology and global H1N1 case surveillance (2010)", "https://doi.org/10.1056/NEJMsr1002707"]
+      ]
+    },
+    "haiti-cholera-2010": {
+      note: "Research context: Haitian-led surveillance and field investigations identified early Artibonite clusters; genomic comparisons support a Nepal-linked introduction. First-year spatial studies and nine-year WHO totals use different observation windows. The 2022 resurgence is separate.",
+      papers: [
+        ["Piarroux et al. (2011), early outbreak clusters and Artibonite transmission", "https://doi.org/10.3201/eid1707.110059"],
+        ["Hendriksen et al. (2011), Nepal–Haiti V. cholerae genome comparison", "https://doi.org/10.1128/mBio.00157-11"],
+        ["Gaudart et al. (2013), spatiotemporal dynamics in the first epidemic year", "https://doi.org/10.1371/journal.pntd.0002145"],
+        ["CDC (2010), early surveillance and department-level case map", "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5948a4.htm"]
+      ]
+    },
+    "chikungunya-reunion-2005": {
+      note: "Research context: surveillance estimates symptomatic illness while serology measures evidence of infection. Death-certificate mentions and excess-mortality analysis use different measures; neither alone proves an individual cause of death. The 2013 Americas epidemic is outside this stop's totals.",
+      papers: [
+        ["Josseran et al. (2006), Réunion outbreak and mortality analysis", "https://doi.org/10.3201/eid1212.060710"],
+        ["Santé publique France (2008), SEROCHIK population serosurvey and risk factors", "https://www.santepubliquefrance.fr/index.php/en/regions-et-territoires/ocean-indien/article/factors-influencing-chikungunya-virus-infection-reunion-results-serochik-population-based"],
+        ["Larrieu et al. (2012), Réunion surveillance, 2005–2011", "https://www.santepubliquefrance.fr/index.php/en/regions-et-territoires/ocean-indien/article/epidemiological-surveillance-chikungunya-reunion-between-2005-and-2011"]
+      ]
+    },
+    "scarlet-fever-england-2014": {
+      note: "Research context: statutory notifications document the modern increase, whereas nineteenth-century death registrations document severity in a different era. The bacterial typing studies investigate possible contributors without establishing one cause for every English outbreak. Invasive group A strep is a distinct surveillance outcome.",
+      papers: [
+        ["Lamagni et al. (2018), England 2014–2016 population-based surveillance", "https://doi.org/10.1016/S1473-3099(17)30693-X"],
+        ["Turner et al. (2016), 2014 North-West London upsurge and bacterial typing", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4880090/"],
+        ["Lynskey et al. (2019), toxigenic M1 lineage during increased English activity", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6838661/"],
+        ["Duncan, Duncan & Scott (1996), nineteenth-century England and Wales mortality cycles", "https://doi.org/10.1017/S0950268800059161"]
+      ]
+    },
+    "nodding-syndrome-uganda-2012": {
+      note: "Research context: early head-nodding reports, a Kitgum case-control investigation, and the 2013 three-district prevalence survey use different populations and case definitions. Onchocerciasis is associated with the syndrome in some studies, but a direct cause or contagious transmission has not been established.",
+      papers: [
+        ["Uganda Ministry of Health and CDC (2014), three-district prevalence survey", "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6328a2.htm"],
+        ["Foltz et al. (2013), Kitgum District case-control investigation", "https://doi.org/10.1371/journal.pone.0066419"],
+        ["Dowell et al. (2013), clinical and geographic review", "https://wwwnc.cdc.gov/eid/article/19/9/13-0401_article"],
+        ["Risk factors for nodding syndrome in northern Uganda (2021), case-control study", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8621683/"]
+      ]
+    },
+    "hantavirus-four-corners-1993": {
+      note: "Research context: the original Four Corners cluster led to recognition of Sin Nombre virus. CDC's later 48 cases and 27 deaths are nationwide 1993 surveillance figures; the 1993 preliminary report, 1994 map, and 1993–1995 exposure study cover different populations and dates.",
+      papers: [
+        ["CDC (1994), early HPS investigation and preliminary 1993 counts", "https://www.cdc.gov/mmwr/preview/mmwrhtml/00025007.htm"],
+        ["CDC (2016), revised U.S. annual HPS cases and fatal cases", "https://stacks.cdc.gov/view/cdc/46617"],
+        ["Van Hook (2018), 25th-anniversary review of the Four Corners investigation", "https://doi.org/10.3201/eid2411.180381"],
+        ["Four Corners climate and exposure-site analysis, 1993–1995 (1999)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC2627709/"]
+      ]
+    },
+    "sleeping-sickness-uganda-1900": {
+      note: "Research context: this was a geographically concentrated epidemic of tsetse-transmitted disease, now grouped among neglected tropical diseases. Historical mortality is estimated, not enumerated; parasite subspecies and the relative roles of colonial movement and ecological change remain debated.",
+      papers: [
+        ["Fèvre et al. (2004), clinical reanalysis of Uganda's 1900–1920 epidemic", "https://wwwnc.cdc.gov/eid/article/10/4/02-0626_article"],
+        ["Headrick (2014), East and Central African epidemics and colonial responses", "https://doi.org/10.1371/journal.pntd.0002772"],
+        ["Sleeping sickness in Uganda: historical and current distributions (2006)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC1832067/"],
+        ["The history of the neglected tropical disease movement (2021), later policy context", "https://pubmed.ncbi.nlm.nih.gov/33508096/"]
+      ]
+    },
+    "trachoma-kentucky-1912": {
+      note: "Research context: the 1912 and 1915 Kentucky surveys used different samples, and the 1915 county map includes inferred as well as observed presence. Historical ophthalmia was a broad eye-disease label, so Napoleonic reports cannot all be diagnosed as trachoma retrospectively.",
+      papers: [
+        ["McMullen (1915), eastern Kentucky trachoma survey and county map", "https://stacks.cdc.gov/view/cdc/67554/cdc_67554_DS1.pdf#page=1"],
+        ["Clark (1914), Virginia and West Virginia mountain trachoma survey", "https://stacks.cdc.gov/view/cdc/67514/cdc_67514_DS1.pdf#page=5"],
+        ["Allen & Semba (2002), U.S. trachoma surveillance and immigration history", "https://doi.org/10.1016/S0039-6257(02)00340-5"],
+        ["Mohammadpour et al. (2016), trachoma history and modern control", "https://doi.org/10.1016/j.joco.2016.08.011"]
       ]
     },
     "ebola-west-africa-2014": {

@@ -303,11 +303,12 @@
       ]
     },
     "mpox-2022": {
-      note: "Research context: a multinational clinical series and viral genomes describe the 2022 clade IIb outbreak. The later clade I emergency has a distinct epidemiology.",
+      note: "Research context: clinical and genomic studies describe the 2022 clade IIb outbreak, while a later spatial analysis combines reports through 2024. Its correlations do not establish transmission routes. The later clade I emergency has a distinct epidemiology.",
       papers: [
         ["Thornhill et al. (2022), mpox cases across 16 countries", "https://doi.org/10.1056/NEJMoa2207323"],
         ["Phylogenomic characterization of the 2022 outbreak (2022)", "https://doi.org/10.1038/s41591-022-01907-y"],
-        ["Global genomic surveillance of monkeypox virus (2025)", "https://doi.org/10.1038/s41591-024-03370-3"]
+        ["Global genomic surveillance of monkeypox virus (2025)", "https://doi.org/10.1038/s41591-024-03370-3"],
+        ["Tiwari et al. (2025), global mpox spatial analysis, 2022–2024", "https://doi.org/10.1016/j.jiph.2025.102969"]
       ]
     },
     "dengue-2024": {

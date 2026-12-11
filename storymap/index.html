@@ -41,7 +41,9 @@
       <div class="story-nav"><button id="prev-stop" type="button">← Previous</button><span id="stop-position" aria-live="polite"></span><button id="next-stop" type="button">Next →</button></div>
     </article>
 
-    <section class="map-panel" aria-label="Historical map image viewer">
+    <section class="map-panel" aria-label="Stop media viewer">
+      <div class="media-tabs" role="tablist" aria-label="Stop media"><button id="map-tab" type="button" role="tab" aria-controls="map-view" aria-selected="true" tabindex="0">Map</button><button id="videos-tab" type="button" role="tab" aria-controls="videos-view" aria-selected="false" tabindex="-1">Videos <span id="video-count"></span></button></div>
+      <div class="map-view" id="map-view" role="tabpanel" aria-labelledby="map-tab">
       <div class="map-toolbar"><div><span class="map-toolbar-label" id="map-kind">HISTORICAL MAP</span><h2 id="map-title"></h2></div><a id="map-original" target="_blank" rel="noopener noreferrer">Open source file ↗</a></div>
       <div class="map-stage" id="map-stage" tabindex="0" aria-label="Pan and zoom historical map image">
         <div class="map-backdrop" aria-hidden="true"></div>
@@ -51,15 +53,18 @@
         <div class="zoom-controls" aria-label="Map image controls"><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="zoom-reset" type="button" aria-label="Reset view">⌂</button></div>
       </div>
       <div class="map-caption"><p id="map-caption"></p><p id="map-credit"></p></div>
+      </div>
+      <div class="videos-view" id="videos-view" role="tabpanel" aria-labelledby="videos-tab" tabindex="0" hidden><div class="videos-content"><h2 id="videos-heading">Videos</h2><div id="video-list"></div></div></div>
     </section>
   </main>
 
-  <footer class="site-footer"><span>Original narratives by Cartography and Disease StoryMaps contributors. Displayed historical maps are verified public domain or CC0. Other stops show an original placeholder, never an invented disease map. No basemap or tile service is used.</span><a href="https://github.com/jltobias/JupyterLite-Cartography-and-Disease-StoryMaps#source-and-reuse-policy">Source and reuse policy ↗</a></footer>
+  <footer class="site-footer"><span>Original narratives by Cartography and Disease StoryMaps contributors. Displayed maps are verified public domain or CC0; video file rights are linked beside each player. Other stops show an original map placeholder. No basemap or tile service is used.</span><a href="https://github.com/jltobias/JupyterLite-Cartography-and-Disease-StoryMaps#source-and-reuse-policy">Source and reuse policy ↗</a></footer>
   <script src="stops.js"></script>
   <script src="expanded-stops.js"></script>
   <script src="enrichment.js"></script>
   <script src="narratives.js"></script>
   <script src="literature.js"></script>
+  <script src="videos.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

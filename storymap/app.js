@@ -1,6 +1,7 @@
 (() => {
   "use strict";
   const stops = window.STORYMAP_STOPS;
+  const videosByStop = window.STORYMAP_VIDEOS || {};
   const $ = (id) => document.getElementById(id);
   const timeline = $("timeline-track");
   const image = $("map-image");
@@ -11,6 +12,7 @@
   let offsetX = 0;
   let offsetY = 0;
   let drag = null;
+  let selectedMedia = "map";
 
   function addText(id, value) { $(id).textContent = value; }
   function addLink(parent, label, url) {
@@ -25,6 +27,63 @@
   function resetView() { zoom = 1; offsetX = 0; offsetY = 0; updateTransform(); }
   function changeZoom(factor) { zoom = Math.max(1, Math.min(6, +(zoom * factor).toFixed(2))); if (zoom === 1) { offsetX = 0; offsetY = 0; } updateTransform(); }
   function navigate(index) { location.hash = stops[Math.max(0, Math.min(stops.length - 1, index))].id; }
+
+  function clearVideos() {
+    $("video-list").querySelectorAll("video").forEach(video => {
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+    });
+    $("video-list").replaceChildren();
+  }
+  function renderVideos() {
+    clearVideos();
+    const stop = stops[active];
+    const entries = videosByStop[stop.id] || [];
+    addText("videos-heading", `Videos: ${stop.title}`);
+    addText("video-count", entries.length ? `(${entries.length})` : "");
+    if (!entries.length) {
+      const p = document.createElement("p");
+      p.className = "video-empty";
+      p.textContent = "No video with verified public-domain or CC0 reuse rights has been selected for this stop.";
+      $("video-list").append(p);
+      return;
+    }
+    entries.forEach(entry => {
+      const card = document.createElement("article");
+      card.className = "video-card";
+      const heading = document.createElement("h3");
+      heading.textContent = entry.title;
+      const context = document.createElement("p");
+      context.textContent = entry.context;
+      const player = document.createElement("video");
+      player.controls = true;
+      player.preload = "none";
+      player.playsInline = true;
+      player.setAttribute("aria-label", entry.title);
+      player.src = `https://commons.wikimedia.org/wiki/Special:Redirect/file/${encodeURIComponent(entry.filename)}`;
+      const credit = document.createElement("p");
+      credit.className = "video-credit";
+      credit.textContent = `${entry.creator} · ${entry.date} · ${entry.duration} · U.S. federal public domain · No edits.`;
+      const link = document.createElement("p");
+      addLink(link, "Open exact video file and rights ↗", `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(entry.filename)}`);
+      card.append(heading, context, player, credit, link);
+      $("video-list").append(card);
+    });
+  }
+  function selectMedia(which, focus = false) {
+    selectedMedia = which;
+    $("map-view").closest(".map-panel").classList.toggle("videos-active", which === "videos");
+    for (const name of ["map", "videos"]) {
+      const tab = $(`${name}-tab`);
+      tab.setAttribute("aria-selected", String(name === which));
+      tab.tabIndex = name === which ? 0 : -1;
+      $(`${name}-view`).hidden = name !== which;
+    }
+    if (which === "videos") renderVideos();
+    else clearVideos();
+    if (focus) $(`${which}-tab`).focus();
+  }
 
   function render() {
     let requested = "";
@@ -58,6 +117,7 @@
     addText("map-caption", stop.map.alt);
     addText("map-credit", pending ? `${stop.map.creator} · ${stop.map.rights} · Original placeholder; no historical map reproduced.` : `${stop.map.creator} · ${stop.mapDate} · ${stop.map.rights} · Image shown without edits.${stop.map.creditNote ? ` ${stop.map.creditNote}` : ""}`);
     addText("stop-position", `${active + 1} of ${stops.length}`);
+    addText("video-count", (videosByStop[stop.id] || []).length ? `(${videosByStop[stop.id].length})` : "");
 
     const facts = $("story-facts");
     facts.replaceChildren();
@@ -101,6 +161,7 @@
     $("prev-stop").disabled = active === 0;
     $("next-stop").disabled = active === stops.length - 1;
     $("story-panel").scrollTop = 0;
+    if (selectedMedia === "videos") renderVideos();
   }
 
   stops.forEach((stop, i) => {
@@ -116,6 +177,16 @@
     timeline.append(button);
   });
   addText("timeline-count", `${stops.length} stops · ${stops.filter(stop => !stop.map.pending).length} maps · ${stops.filter(stop => stop.map.pending).length} map searches`);
+  ["map", "videos"].forEach(name => {
+    const tab = $(`${name}-tab`);
+    tab.addEventListener("click", () => selectMedia(name));
+    tab.addEventListener("keydown", event => {
+      if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
+        event.preventDefault();
+        selectMedia(event.key === "ArrowLeft" || event.key === "Home" ? "map" : "videos", true);
+      }
+    });
+  });
   $("prev-stop").addEventListener("click", () => navigate(active - 1));
   $("next-stop").addEventListener("click", () => navigate(active + 1));
   $("zoom-in").addEventListener("click", () => changeZoom(1.35));

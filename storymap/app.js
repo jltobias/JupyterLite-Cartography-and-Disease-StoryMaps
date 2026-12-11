@@ -4,7 +4,8 @@
   const videosByStop = window.STORYMAP_VIDEOS || {};
   const imagesByStop = window.STORYMAP_IMAGES || {};
   const datasetsByStop = window.STORYMAP_DATASETS || {};
-  const mediaNames = ["map", "images", "videos", "data", "visualizations", "references"];
+  const geographyByStop = window.STORYMAP_GEOGRAPHY || {};
+  const mediaNames = ["references", "map", "images", "videos", "data", "visualizations"];
   const comparableCountStops = new Set(["polio-1916", "ebola-1976", "sars-2003", "yemen-cholera-2017", "covid-2020", "dengue-2024"]);
   const $ = (id) => document.getElementById(id);
   const timeline = $("timeline-track");
@@ -16,7 +17,7 @@
   let offsetX = 0;
   let offsetY = 0;
   let drag = null;
-  let selectedMedia = "map";
+  let selectedMedia = "references";
 
   function addText(id, value) { $(id).textContent = value; }
   function addLink(parent, label, url) {
@@ -31,6 +32,36 @@
     if (stop.stats?.sources?.length) return stop.stats.sources;
     const hasFigure = /\d/.test(stop.stats?.cases || "") || /\d/.test(stop.stats?.deaths || "");
     return stop.stats?.source ? [{label: `${hasFigure ? "Case and death figures" : "Evidence for count status"}: ${stop.stats.scope}`, url: stop.stats.source}] : [];
+  }
+  const parseCount = value => /^([\d,]+)/.test(value || "") ? Number(value.match(/^([\d,]+)/)[1].replaceAll(",", "")) : NaN;
+  function hasVisualization(stop) {
+    return comparableCountStops.has(stop.id) && Number.isFinite(parseCount(stop.stats?.cases)) && Number.isFinite(parseCount(stop.stats?.deaths));
+  }
+  function referenceGroups(stop) {
+    return [
+      ["Geography and historical epidemiology", geographyByStop[stop.id]?.scholarship || []],
+      ["Historical and scientific literature", [...stop.sources, ...(stop.expanded?.publications || [])]],
+      ["Geography education and interpretation", geographyByStop[stop.id]?.context || []],
+      ["Figures and media rights", [
+        ...figureSources(stop),
+        ...(!stop.map.pending ? [{label:`Map: ${stop.map.title} (${stop.map.rights})`,url:stop.map.rightsSource || stop.map.file}] : []),
+        ...(imagesByStop[stop.id] || []).map(entry => ({label:`Image: ${entry.title} (${entry.rights})`,url:`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(entry.filename)}`})),
+        ...(videosByStop[stop.id] || []).map(entry => ({label:`Video: ${entry.title}`,url:entry.rightsUrl || `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(entry.filename)}`}))
+      ]],
+      ["Related external datasets", (datasetsByStop[stop.id] || []).map(entry => ({label:entry.title, url:entry.url}))]
+    ];
+  }
+  function updateTabCounts(stop) {
+    const referenceUrls = new Set(referenceGroups(stop).flatMap(([, entries]) => entries.map(entry => entry?.url).filter(Boolean)));
+    const counts = {
+      map: stop.map.pending ? 0 : 1,
+      image: (imagesByStop[stop.id] || []).length,
+      video: (videosByStop[stop.id] || []).length,
+      data: 1 + (datasetsByStop[stop.id] || []).length,
+      visualizations: hasVisualization(stop) ? 1 : 0,
+      references: referenceUrls.size
+    };
+    Object.entries(counts).forEach(([name, count]) => addText(`${name}-count`, `(${count})`));
   }
   function updateTransform() { image.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${zoom})`; }
   function resetView() { zoom = 1; offsetX = 0; offsetY = 0; updateTransform(); }
@@ -50,7 +81,6 @@
     const stop = stops[active];
     const entries = videosByStop[stop.id] || [];
     addText("videos-heading", `Videos: ${stop.title}`);
-    addText("video-count", entries.length ? `(${entries.length})` : "");
     if (!entries.length) {
       const p = document.createElement("p");
       p.className = "video-empty";
@@ -182,10 +212,9 @@
     const list = $("visualizations-list");
     list.replaceChildren();
     addText("visualizations-heading", `Visualizations: ${stop.title}`);
-    const parseCount = value => /^([\d,]+)/.test(value || "") ? Number(value.match(/^([\d,]+)/)[1].replaceAll(",", "")) : NaN;
     const cases = parseCount(stop.stats?.cases);
     const deaths = parseCount(stop.stats?.deaths);
-    if (!comparableCountStops.has(stop.id) || !Number.isFinite(cases) || !Number.isFinite(deaths)) {
+    if (!hasVisualization(stop)) {
       note(list, "No comparable case-and-death count graphic has been prepared for this stop. Historical estimates, different geographies, and incomplete records need individual treatment.");
       const datasets = datasetsByStop[stop.id] || [];
       if (datasets.length) { const p = document.createElement("p"); addLink(p, "View related data and metadata ↗", datasets[0].url); list.append(p); }
@@ -227,14 +256,12 @@
       unique.forEach(entry => { const li = document.createElement("li"); addLink(li, entry.label, entry.url); ul.append(li); });
       list.append(ul);
     }
-    group("Historical and scientific literature", [...stop.sources, ...(stop.expanded?.publications || [])]);
-    group("Figures and media rights", [
-      ...figureSources(stop),
-      ...(!stop.map.pending ? [{label:`Map: ${stop.map.title} (${stop.map.rights})`,url:stop.map.rightsSource || stop.map.file}] : []),
-      ...(imagesByStop[stop.id] || []).map(entry => ({label:`Image: ${entry.title} (${entry.rights})`,url:`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(entry.filename)}`})),
-      ...(videosByStop[stop.id] || []).map(entry => ({label:`Video: ${entry.title}`,url:entry.rightsUrl || `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(entry.filename)}`}))
-    ]);
-    group("Related external datasets", (datasetsByStop[stop.id] || []).map(entry => ({label:entry.title, url:entry.url})));
+    referenceGroups(stop).forEach(([title, entries]) => {
+      group(title, entries);
+      if (title === "Geography and historical epidemiology" && geographyByStop[stop.id]?.focus) {
+        note(list, geographyByStop[stop.id].focus);
+      }
+    });
     const p = document.createElement("p");
     addLink(p, "Full project bibliography and rights ledger ↗", "https://github.com/jltobias/JupyterLite-Cartography-and-Disease-StoryMaps/blob/main/REFERENCES.md");
     list.append(p);
@@ -288,8 +315,7 @@
     addText("map-caption", stop.map.alt);
     addText("map-credit", pending ? `${stop.map.creator} · ${stop.map.rights} · Original placeholder; no historical map reproduced.` : `${stop.map.creator} · ${stop.mapDate} · ${stop.map.rights} · Image shown without edits.${stop.map.creditNote ? ` ${stop.map.creditNote}` : ""}`);
     addText("stop-position", `${active + 1} of ${stops.length}`);
-    addText("video-count", (videosByStop[stop.id] || []).length ? `(${videosByStop[stop.id].length})` : "");
-    addText("image-count", (imagesByStop[stop.id] || []).length ? `(${imagesByStop[stop.id].length})` : "");
+    updateTabCounts(stop);
 
     const facts = $("story-facts");
     facts.replaceChildren();

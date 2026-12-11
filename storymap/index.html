@@ -42,7 +42,7 @@
     </article>
 
     <section class="map-panel" aria-label="Stop media viewer">
-      <div class="media-tabs" role="tablist" aria-label="Stop media"><button id="map-tab" type="button" role="tab" aria-controls="map-view" aria-selected="true" tabindex="0">Map</button><button id="videos-tab" type="button" role="tab" aria-controls="videos-view" aria-selected="false" tabindex="-1">Videos <span id="video-count"></span></button></div>
+      <div class="media-tabs" role="tablist" aria-label="Stop resources"><button id="map-tab" type="button" role="tab" aria-controls="map-view" aria-selected="true" tabindex="0">Map</button><button id="images-tab" type="button" role="tab" aria-controls="images-view" aria-selected="false" tabindex="-1">Images <span id="image-count"></span></button><button id="videos-tab" type="button" role="tab" aria-controls="videos-view" aria-selected="false" tabindex="-1">Videos <span id="video-count"></span></button><button id="data-tab" type="button" role="tab" aria-controls="data-view" aria-selected="false" tabindex="-1">Data</button><button id="visualizations-tab" type="button" role="tab" aria-controls="visualizations-view" aria-selected="false" tabindex="-1">Visualizations</button><button id="references-tab" type="button" role="tab" aria-controls="references-view" aria-selected="false" tabindex="-1">References</button></div>
       <div class="map-view" id="map-view" role="tabpanel" aria-labelledby="map-tab">
       <div class="map-toolbar"><div><span class="map-toolbar-label" id="map-kind">HISTORICAL MAP</span><h2 id="map-title"></h2></div><a id="map-original" target="_blank" rel="noopener noreferrer">Open source file ↗</a></div>
       <div class="map-stage" id="map-stage" tabindex="0" aria-label="Pan and zoom historical map image">
@@ -55,16 +55,22 @@
       <div class="map-caption"><p id="map-caption"></p><p id="map-credit"></p></div>
       </div>
       <div class="videos-view" id="videos-view" role="tabpanel" aria-labelledby="videos-tab" tabindex="0" hidden><div class="videos-content"><h2 id="videos-heading">Videos</h2><div id="video-list"></div></div></div>
+      <div class="detail-view" id="images-view" role="tabpanel" aria-labelledby="images-tab" tabindex="0" hidden><div class="detail-content"><h2 id="images-heading">Images</h2><div id="image-list"></div></div></div>
+      <div class="detail-view" id="data-view" role="tabpanel" aria-labelledby="data-tab" tabindex="0" hidden><div class="detail-content"><h2 id="data-heading">Data and metadata</h2><div id="data-list"></div></div></div>
+      <div class="detail-view" id="visualizations-view" role="tabpanel" aria-labelledby="visualizations-tab" tabindex="0" hidden><div class="detail-content"><h2 id="visualizations-heading">Visualizations</h2><div id="visualizations-list"></div></div></div>
+      <div class="detail-view" id="references-view" role="tabpanel" aria-labelledby="references-tab" tabindex="0" hidden><div class="detail-content"><h2 id="references-heading">References</h2><div id="references-list"></div></div></div>
     </section>
   </main>
 
-  <footer class="site-footer"><span>Original narratives by Cartography and Disease StoryMaps contributors. Displayed maps are verified public domain or CC0; video file rights are linked beside each player. Other stops show an original map placeholder. No basemap or tile service is used.</span><a href="https://github.com/jltobias/JupyterLite-Cartography-and-Disease-StoryMaps#source-and-reuse-policy">Source and reuse policy ↗</a></footer>
+  <footer class="site-footer"><span>Original narratives by Cartography and Disease StoryMaps contributors. Displayed maps and pictures are public domain or CC0; exact media rights are linked beside each item. Other stops show an original map placeholder. No basemap or tile service is used.</span><a href="https://github.com/jltobias/JupyterLite-Cartography-and-Disease-StoryMaps#source-and-reuse-policy">Source and reuse policy ↗</a></footer>
   <script src="stops.js"></script>
   <script src="expanded-stops.js"></script>
   <script src="enrichment.js"></script>
   <script src="narratives.js"></script>
   <script src="literature.js"></script>
   <script src="videos.js"></script>
+  <script src="images.js"></script>
+  <script src="datasets.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

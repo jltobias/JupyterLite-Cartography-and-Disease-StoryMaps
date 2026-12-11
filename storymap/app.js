@@ -2,6 +2,10 @@
   "use strict";
   const stops = window.STORYMAP_STOPS;
   const videosByStop = window.STORYMAP_VIDEOS || {};
+  const imagesByStop = window.STORYMAP_IMAGES || {};
+  const datasetsByStop = window.STORYMAP_DATASETS || {};
+  const mediaNames = ["map", "images", "videos", "data", "visualizations", "references"];
+  const comparableCountStops = new Set(["polio-1916", "ebola-1976", "sars-2003", "yemen-cholera-2017", "covid-2020", "dengue-2024"]);
   const $ = (id) => document.getElementById(id);
   const timeline = $("timeline-track");
   const image = $("map-image");
@@ -22,6 +26,11 @@
     a.target = "_blank";
     a.rel = "noopener noreferrer";
     parent.append(a);
+  }
+  function figureSources(stop) {
+    if (stop.stats?.sources?.length) return stop.stats.sources;
+    const hasFigure = /\d/.test(stop.stats?.cases || "") || /\d/.test(stop.stats?.deaths || "");
+    return stop.stats?.source ? [{label: `${hasFigure ? "Case and death figures" : "Evidence for count status"}: ${stop.stats.scope}`, url: stop.stats.source}] : [];
   }
   function updateTransform() { image.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${zoom})`; }
   function resetView() { zoom = 1; offsetX = 0; offsetY = 0; updateTransform(); }
@@ -71,17 +80,179 @@
       $("video-list").append(card);
     });
   }
+  function heading(parent, value) {
+    const h = document.createElement("h3");
+    h.textContent = value;
+    parent.append(h);
+  }
+  function note(parent, value) {
+    const p = document.createElement("p");
+    p.textContent = value;
+    parent.append(p);
+  }
+  function detail(parent, label, value) {
+    const dt = document.createElement("dt");
+    dt.textContent = label;
+    const dd = document.createElement("dd");
+    dd.textContent = value || "Not reported for this stop";
+    parent.append(dt, dd);
+  }
+  function renderImages() {
+    const stop = stops[active];
+    const list = $("image-list");
+    list.replaceChildren();
+    addText("images-heading", `Images: ${stop.title}`);
+    const entries = imagesByStop[stop.id] || [];
+    if (!entries.length) {
+      note(list, "No image with verified public-domain or CC0 reuse rights has been selected for this stop.");
+      return;
+    }
+    entries.forEach(entry => {
+      const figure = document.createElement("figure");
+      figure.className = "image-card";
+      const img = document.createElement("img");
+      img.loading = "lazy";
+      img.alt = entry.alt;
+      img.src = entry.image;
+      const caption = document.createElement("figcaption");
+      heading(caption, entry.title);
+      note(caption, `${entry.kind} · ${entry.context}`);
+      note(caption, `${entry.creator} · ${entry.date} · ${entry.rights} · No edits.`);
+      const link = document.createElement("p");
+      addLink(link, "Open exact image and rights ↗", `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(entry.filename)}`);
+      caption.append(link);
+      img.onerror = () => {
+        img.remove();
+        const fallback = document.createElement("p");
+        fallback.textContent = "The image could not load here. Open the exact file below.";
+        figure.prepend(fallback);
+      };
+      figure.append(img, caption);
+      list.append(figure);
+    });
+  }
+  function renderData() {
+    const stop = stops[active];
+    const list = $("data-list");
+    list.replaceChildren();
+    addText("data-heading", `Data and metadata: ${stop.title}`);
+    heading(list, "Reported figures");
+    const figures = document.createElement("dl");
+    figures.className = "metadata-list";
+    detail(figures, "Cases", stop.stats?.cases || "No verified total for this stop");
+    detail(figures, "Deaths", stop.stats?.deaths || "No verified total for this stop");
+    detail(figures, "Geographic and time scope", stop.stats?.scope || "No sourced aggregate figure for this stop");
+    list.append(figures);
+    if (figureSources(stop).length) figureSources(stop).forEach(entry => { const p = document.createElement("p"); addLink(p, `${entry.label} ↗`, entry.url); list.append(p); });
+    else note(list, "This stop does not describe a counted outbreak.");
+    heading(list, "Stop metadata");
+    const metadata = document.createElement("dl");
+    metadata.className = "metadata-list";
+    detail(metadata, "Place", stop.place);
+    detail(metadata, "Event or period", stop.eventDate);
+    detail(metadata, "Map record", stop.map.pending ? "No eligible map image selected" : stop.map.title);
+    if (!stop.map.pending) {
+      detail(metadata, "Map date", stop.mapDate);
+      detail(metadata, "Map creator", stop.map.creator);
+      detail(metadata, "Map rights", stop.map.rights);
+    }
+    list.append(metadata);
+    if (!stop.map.pending) { const p = document.createElement("p"); addLink(p, "Exact map file and rights ↗", stop.map.rightsSource || stop.map.file); list.append(p); }
+    const datasets = datasetsByStop[stop.id] || [];
+    if (datasets.length) {
+      heading(list, "Related external datasets");
+      note(list, "These links provide context or material for further analysis. They are not the source of the reported figures above.");
+      datasets.forEach(entry => {
+        const card = document.createElement("section");
+        card.className = "dataset-card";
+        heading(card, entry.title);
+        const fields = document.createElement("dl");
+        fields.className = "metadata-list";
+        [["Publisher", entry.publisher], ["Measure", entry.measure], ["Coverage", entry.coverage], ["Resolution", entry.resolution], ["Update", entry.updated], ["Reuse terms", entry.rights]].forEach(([label, value]) => detail(fields, label, value));
+        card.append(fields);
+        note(card, entry.note);
+        const p = document.createElement("p"); addLink(p, "Open dataset and metadata ↗", entry.url); card.append(p);
+        list.append(card);
+      });
+    }
+    note(list, "The StoryMap links to these sources but does not download or incorporate their data. Event dates and map dates may differ.");
+  }
+  function renderVisualizations() {
+    const stop = stops[active];
+    const list = $("visualizations-list");
+    list.replaceChildren();
+    addText("visualizations-heading", `Visualizations: ${stop.title}`);
+    const parseCount = value => /^([\d,]+)/.test(value || "") ? Number(value.match(/^([\d,]+)/)[1].replaceAll(",", "")) : NaN;
+    const cases = parseCount(stop.stats?.cases);
+    const deaths = parseCount(stop.stats?.deaths);
+    if (!comparableCountStops.has(stop.id) || !Number.isFinite(cases) || !Number.isFinite(deaths)) {
+      note(list, "No comparable case-and-death count graphic has been prepared for this stop. Historical estimates, different geographies, and incomplete records need individual treatment.");
+      const datasets = datasetsByStop[stop.id] || [];
+      if (datasets.length) { const p = document.createElement("p"); addLink(p, "View related data and metadata ↗", datasets[0].url); list.append(p); }
+      return;
+    }
+    heading(list, "Reported cases and deaths");
+    note(list, stop.stats.scope);
+    const chart = document.createElement("div");
+    chart.className = "count-chart";
+    chart.setAttribute("role", "img");
+    chart.setAttribute("aria-label", `${stop.stats.cases}; ${stop.stats.deaths}. ${stop.stats.scope}`);
+    [["Cases", cases, stop.stats.cases], ["Deaths", deaths, stop.stats.deaths]].forEach(([label, count, fullLabel]) => {
+      const row = document.createElement("div");
+      row.className = "count-row";
+      const name = document.createElement("strong"); name.textContent = label;
+      const value = document.createElement("span"); value.textContent = fullLabel;
+      const track = document.createElement("div"); track.className = "count-track";
+      const bar = document.createElement("div"); bar.className = label === "Cases" ? "count-bar cases" : "count-bar deaths";
+      bar.style.width = `${Math.max(0.2, 100 * count / Math.max(cases, deaths))}%`;
+      track.append(bar);
+      row.append(name, value, track);
+      chart.append(row);
+    });
+    list.append(chart);
+    note(list, "Bar lengths share a linear scale within this stop. Case and death classifications follow the linked source; do not compare bar lengths across stops. This graphic does not calculate a case-fatality rate.");
+    const p = document.createElement("p"); addLink(p, "Source for the reported figures ↗", stop.stats.source); list.append(p);
+  }
+  function renderReferences() {
+    const stop = stops[active];
+    const list = $("references-list");
+    list.replaceChildren();
+    addText("references-heading", `References: ${stop.title}`);
+    const seen = new Set();
+    function group(title, entries) {
+      const unique = entries.filter(entry => entry?.url && !seen.has(entry.url) && (seen.add(entry.url), true));
+      if (!unique.length) return;
+      heading(list, title);
+      const ul = document.createElement("ul");
+      unique.forEach(entry => { const li = document.createElement("li"); addLink(li, entry.label, entry.url); ul.append(li); });
+      list.append(ul);
+    }
+    group("Historical and scientific literature", [...stop.sources, ...(stop.expanded?.publications || [])]);
+    group("Figures and media rights", [
+      ...figureSources(stop),
+      ...(!stop.map.pending ? [{label:`Map: ${stop.map.title} (${stop.map.rights})`,url:stop.map.rightsSource || stop.map.file}] : []),
+      ...(imagesByStop[stop.id] || []).map(entry => ({label:`Image: ${entry.title} (${entry.rights})`,url:`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(entry.filename)}`})),
+      ...(videosByStop[stop.id] || []).map(entry => ({label:`Video: ${entry.title}`,url:entry.rightsUrl || `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(entry.filename)}`}))
+    ]);
+    group("Related external datasets", (datasetsByStop[stop.id] || []).map(entry => ({label:entry.title, url:entry.url})));
+    const p = document.createElement("p");
+    addLink(p, "Full project bibliography and rights ledger ↗", "https://github.com/jltobias/JupyterLite-Cartography-and-Disease-StoryMaps/blob/main/REFERENCES.md");
+    list.append(p);
+  }
   function selectMedia(which, focus = false) {
     selectedMedia = which;
-    $("map-view").closest(".map-panel").classList.toggle("videos-active", which === "videos");
-    for (const name of ["map", "videos"]) {
+    $("map-view").closest(".map-panel").classList.toggle("videos-active", which !== "map");
+    for (const name of mediaNames) {
       const tab = $(`${name}-tab`);
       tab.setAttribute("aria-selected", String(name === which));
       tab.tabIndex = name === which ? 0 : -1;
       $(`${name}-view`).hidden = name !== which;
     }
-    if (which === "videos") renderVideos();
-    else clearVideos();
+    if (which === "videos") renderVideos(); else clearVideos();
+    if (which === "images") renderImages();
+    if (which === "data") renderData();
+    if (which === "visualizations") renderVisualizations();
+    if (which === "references") renderReferences();
     if (focus) $(`${which}-tab`).focus();
   }
 
@@ -118,10 +289,11 @@
     addText("map-credit", pending ? `${stop.map.creator} · ${stop.map.rights} · Original placeholder; no historical map reproduced.` : `${stop.map.creator} · ${stop.mapDate} · ${stop.map.rights} · Image shown without edits.${stop.map.creditNote ? ` ${stop.map.creditNote}` : ""}`);
     addText("stop-position", `${active + 1} of ${stops.length}`);
     addText("video-count", (videosByStop[stop.id] || []).length ? `(${videosByStop[stop.id].length})` : "");
+    addText("image-count", (imagesByStop[stop.id] || []).length ? `(${imagesByStop[stop.id].length})` : "");
 
     const facts = $("story-facts");
     facts.replaceChildren();
-    [["Place", stop.place], ["Event / period", stop.eventDate], [pending ? "Map status" : "Map date", stop.mapDate], ["Cases", stop.stats?.cases || "No verified total for this stop"], ["Deaths", stop.stats?.deaths || "No verified total for this stop"]].forEach(([name, value]) => {
+    [["Place", stop.place], ["Event / period", stop.eventDate], ["Cases", stop.stats?.cases || "No verified total for this stop"], ["Deaths", stop.stats?.deaths || "No verified total for this stop"]].forEach(([name, value]) => {
       const dt = document.createElement("dt"); dt.textContent = name;
       const dd = document.createElement("dd"); dd.textContent = value;
       facts.append(dt, dd);
@@ -129,7 +301,7 @@
     const sourceList = $("story-sources");
     sourceList.replaceChildren();
     stop.sources.forEach(source => { const li = document.createElement("li"); addLink(li, source.label, source.url); sourceList.append(li); });
-    if (stop.stats?.source) { const li = document.createElement("li"); addLink(li, `Case and death figures: ${stop.stats.scope}`, stop.stats.source); sourceList.append(li); }
+    figureSources(stop).forEach(entry => { const li = document.createElement("li"); addLink(li, entry.label, entry.url); sourceList.append(li); });
     if (stop.map.rightsSource) { const li = document.createElement("li"); addLink(li, "Exact image file and rights", stop.map.rightsSource); sourceList.append(li); }
     const source = $("map-original");
     source.href = stop.map.file;
@@ -162,6 +334,10 @@
     $("next-stop").disabled = active === stops.length - 1;
     $("story-panel").scrollTop = 0;
     if (selectedMedia === "videos") renderVideos();
+    if (selectedMedia === "images") renderImages();
+    if (selectedMedia === "data") renderData();
+    if (selectedMedia === "visualizations") renderVisualizations();
+    if (selectedMedia === "references") renderReferences();
   }
 
   stops.forEach((stop, i) => {
@@ -177,13 +353,15 @@
     timeline.append(button);
   });
   addText("timeline-count", `${stops.length} stops · ${stops.filter(stop => !stop.map.pending).length} maps · ${stops.filter(stop => stop.map.pending).length} map searches`);
-  ["map", "videos"].forEach(name => {
+  mediaNames.forEach(name => {
     const tab = $(`${name}-tab`);
     tab.addEventListener("click", () => selectMedia(name));
     tab.addEventListener("keydown", event => {
       if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
         event.preventDefault();
-        selectMedia(event.key === "ArrowLeft" || event.key === "Home" ? "map" : "videos", true);
+        const index = mediaNames.indexOf(name);
+        const next = event.key === "Home" ? 0 : event.key === "End" ? mediaNames.length - 1 : (index + (event.key === "ArrowLeft" ? -1 : 1) + mediaNames.length) % mediaNames.length;
+        selectMedia(mediaNames[next], true);
       }
     });
   });

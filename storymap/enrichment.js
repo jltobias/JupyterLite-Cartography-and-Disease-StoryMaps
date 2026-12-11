@@ -1,4 +1,4 @@
-/* Exact image rights and dated outbreak figures checked 2026-12-04. See REFERENCES.md. */
+/* Exact image rights and dated outbreak figures checked through 2026-12-11. See REFERENCES.md. */
 (() => {
   const byId = Object.fromEntries(window.STORYMAP_STOPS.map(stop => [stop.id, stop]));
   const addMap = (id, date, title, creator, filename, uploadPath, rights, alt, reading, limits) => {
@@ -36,7 +36,50 @@
   addStats("yemen-cholera-2017", "2,484,979 suspected", "3,852 related deaths", "Yemen second wave, 27 April 2017–December 2020", "https://applications.emro.who.int/docs/WHOEMCSR314E-eng.pdf");
   addStats("covid-2020", "21,294,845 confirmed worldwide", "761,779 confirmed worldwide", "WHO weekly report dated 21 August 2020; figures refer to 17 August and differ from the map date", "https://www.who.int/docs/default-source/coronaviruse/weekly-updates/wou-21082020.pdf#page=1");
   addStats("dengue-2024", "14,434,584 reported worldwide", "11,201 reported worldwide", "WHO revised global reports for calendar year 2024", "https://www.who.int/publications/i/item/who-wer10052-665-678");
-  addStats("measles-2026", "6,039 confirmed (U.S.)", "No comparable total published", "United States, 2026 year to date as of 24 November; refresh before reuse", "https://www.cdc.gov/measles/data-research/");
+  addStats("measles-2026", "7,828 confirmed (U.S.)", "17 measles-associated deaths", "United States, 2026 year to date as of 10 December; preliminary CDC reports", "https://www.cdc.gov/measles/data-research/");
+
+  addStats("seaman-1798", "No reliable citywide case total", "718 recorded deaths", "New York City yellow fever epidemic, 1795; municipal death records", "https://www.nyc.gov/assets/doh/downloads/pdf/history/chronology-1966centennial.pdf#page=4");
+  addStats("lea-1850", "No reliable citywide case total", "5,969 official deaths", "Cincinnati cholera epidemic, 1849; retrospective historical study", "https://muse.jhu.edu/pub/272/article/624904");
+  addStats("black-death-1347", "No reliable case total", "About 50 million estimated in Europe", "Europe, 1347–1353; not a global death estimate for the entire mapped region", "https://ourworldindata.org/historical-pandemics");
+  addStats("cocoliztli-1545", "No reliable case total", "5–15 million estimated deaths", "Present-day Mexico, 1545–1548; historical demographic estimate, not a verified pathogen-specific count", "https://wwwnc.cdc.gov/eid/article/8/4/01-0175_article");
+  addStats("measles-1971-1975", "180,723 reported cases", "177 registered deaths", "United States, sum of CDC annual case and death counts for 1971–1975; distinct from the map's state death-to-case ratios", "https://stacks.cdc.gov/view/cdc/253001/cdc_253001_DS1.pdf#page=455");
+  addStats("polio-1988-2023", "About 350,000 annual wild-polio cases (1988); 12 (2023)", "No comparable global death total", "Worldwide endpoint comparison; annual wild-poliovirus cases, not a cumulative 1988–2023 total", "https://polioeradication.org/about-polio/");
+  addStats("hiv-aids-1981", "92.0 million ever acquired HIV (estimated)", "44.2 million AIDS-related deaths (estimated)", "Worldwide cumulative estimates since epidemic began, through 2025; infections predate 1981 recognition", "https://www.unaids.org/sites/default/files/2026-11/20261124_Global_HIV_Factsheet.pdf#page=1");
+  addStats("zika-2015", "534,553 suspected; 177,614 confirmed local cases", "18 reported deaths among Zika cases", "Americas, cumulative 2015–2016 as of 29 December 2016; excludes 5,278 imported cases and deaths linked to GBS or congenital syndrome", "https://www.paho.org/sites/default/files/2019-04/Zika-Annual-Report-Dec-2015-2016.pdf#page=51");
+  addStats("mpox-2022", "83,943 laboratory-confirmed cases", "75 reported deaths", "Global WHO reports, calendar year 2022, all reported clades; does not include the separate 2024 emergency", "https://iris.who.int/bitstream/handle/10665/375585/9789240082977-eng.pdf#page=35");
+  addStats("russian-flu-1889", "No reliable global case total", "Published estimates vary: about 1–4 million", "Worldwide 1889–1894 pandemic; very uncertain modeled and historical death estimates", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9222826/");
+  byId["russian-flu-1889"].stats.sources = [
+    {label:"Historical review citing a one-million global estimate",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC9222826/"},
+    {label:"Our World in Data four-million estimate and methods",url:"https://ourworldindata.org/historical-pandemics"}
+  ];
+  byId["new-orleans-1853"].stats.cases = "About 27,143 treated cases (period estimate)";
+  byId["new-orleans-1853"].stats.deaths = "7,849 recorded; about 9,000 estimated";
+  byId["new-orleans-1853"].stats.scope = "New Orleans, 1853; case estimate extrapolated from physicians' reports; archival and later death estimates differ";
+  byId["new-orleans-1853"].stats.sources = [
+    {label:"1854 medical account estimating treated cases",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10444248/"},
+    {label:"City Archives recorded annual yellow-fever deaths",url:"https://nolacityarchives.org/2025/12/03/yellow-fever-in-new-orleans/"},
+    {label:"CDC later epidemic-death estimate",url:"https://wwwnc.cdc.gov/eid/article/24/5/17-1609_article"}
+  ];
+
+  addStats("athens-430-bce", "No defensible aggregate count", "No defensible aggregate count", "Athens, 430–426 BCE; narrative sources do not support a citywide case or death total", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7118959/");
+  addStats("antonine-165", "No defensible empire-wide count", "No defensible empire-wide count", "Roman Empire, 165–180 CE; retrospective pathogen and mortality estimates are contested", "https://doi.org/10.1017/S1047759422000290");
+  addStats("justinian-541", "No defensible first-wave count", "No defensible first-wave count", "Mediterranean and western Eurasia, 541–549 CE; sparse records cannot support a single regional total", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6926030/");
+  addStats("japan-smallpox-735", "No verified national case total", "About 1–1.5 million deaths estimated", "Japan, 735–737 CE; inferred from population loss and rice-loan records, not a recorded death count; highly uncertain", "https://www.jstage.jst.go.jp/article/antibiotics/78/2/78_94/_pdf/-char/en");
+  byId["japan-smallpox-735"].stats.sources = [
+    {label:"Historical smallpox review giving the numerical estimate",url:"https://www.jstage.jst.go.jp/article/antibiotics/78/2/78_94/_pdf/-char/en"},
+    {label:"Critical review of the one-third-population inference",url:"https://ora.ox.ac.uk/objects/uuid:d83a5e76-3c41-473f-a580-ba2d4bc63860/files/sm039k7896"}
+  ];
+  addStats("acre-intestinal-disease-1200s", "Not a counted outbreak", "Not a counted outbreak", "Crusader Acre; parasite evidence comes from sampled latrines, not a citywide surveillance series", "https://doi.org/10.1016/j.jas.2007.11.017");
+  addStats("sweating-sickness-1485", "No comparable count across waves", "No comparable count across waves", "England and Europe, separate outbreaks from 1485–1551; no single continuous epidemic total", "https://www.nejm.org/doi/full/10.1056/nejm199702203360812");
+  addStats("mexico-smallpox-1520", "No smallpox-specific case total", "5–8 million deaths historically estimated", "Present-day Mexico, 1519–1520; retrospective demographic estimate attributed to the epidemic, not a recorded or pathogen-confirmed count", "https://wwwnc.cdc.gov/eid/article/8/4/01-0175_article");
+  byId["mexico-smallpox-1520"].stats.sources = [
+    {label:"Historical review estimating 1519–1520 mortality",url:"https://wwwnc.cdc.gov/eid/article/8/4/01-0175_article"},
+    {label:"Review of colonial-era demographic and disease uncertainty",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC8808746/"}
+  ];
+  addStats("arrieta-bari-1692", "No verified local case total", "No verified local death total", "Bari plague and cordons, 1690–1694; the linked work maps containment rather than a complete case register", "https://books.google.co.uk/books?id=0ORiAAAAcAAJ");
+  addStats("cholera-first-1817", "No defensible pandemic-wide count", "No defensible pandemic-wide count", "First cholera pandemic, 1817–1824; incomplete reporting across the affected regions", "https://iris.who.int/bitstream/10665/44700/1/9789241564366_eng.pdf");
+  addStats("tuberculosis-1901", "No infection count; mortality map only", "No verified map-wide death count", "Washington, D.C., year ended 30 June 1901; plotted fatal cases do not establish a complete outbreak total", "https://michmemories.org/index.php/records/map-city-washington-showing-location-fatal-cases-consumption-year-ended-june-30-1901");
+  addStats("malaria-1934", "Not applicable — risk assessment map", "Not applicable — risk assessment map", "Continental United States, 1934–1935; classified malarious areas, not one defined outbreak", "https://achh.army.mil/history/book-wwii-malaria-chapteriii/");
 
   byId["philadelphia-1793"].sources.push(
     {label:"Jeanne E. Abrams, NLM historical account of Philadelphia yellow fever and political response (2026)",url:"https://circulatingnow.nlm.nih.gov/2026/07/09/contesting-disease-post-revolutionary-politics-and-the-1793-yellow-fever-outbreak/"},

@@ -38,6 +38,15 @@
   addStats("dengue-2024", "14,434,584 reported worldwide", "11,201 reported worldwide", "WHO revised global reports for calendar year 2024", "https://www.who.int/publications/i/item/who-wer10052-665-678");
   addStats("measles-2026", "6,039 confirmed (U.S.)", "No comparable total published", "United States, 2026 year to date as of 24 November; refresh before reuse", "https://www.cdc.gov/measles/data-research/");
 
+  byId["philadelphia-1793"].sources.push(
+    {label:"Jeanne E. Abrams, NLM historical account of Philadelphia yellow fever and political response (2026)",url:"https://circulatingnow.nlm.nih.gov/2026/07/09/contesting-disease-post-revolutionary-politics-and-the-1793-yellow-fever-outbreak/"},
+    {label:"NLM, Politics of Yellow Fever in Alexander Hamilton's America",url:"https://www.nlm.nih.gov/exhibition/politicsofyellowfever/index.html"}
+  );
+  byId["influenza-1918"].sources.push(
+    {label:"U.S. Army Surgeon-General's Office, Medical Department in the World War, vol. 9 (period military records)",url:"https://resource.nlm.nih.gov/14120390RX9"},
+    {label:"E. Thomas Ewing, NLM guide to 1918 Army influenza tables and charts (2024)",url:"https://circulatingnow.nlm.nih.gov/2024/11/08/revealing-data-american-soldiers-and-the-1918-influenza-epidemic/"}
+  );
+
   ["hippocrates-400-bce", "ragusa-1377", "jenner-1796", "polio-vaccine-1955", "measles-vaccine-1963"].forEach(id => {
     byId[id].stats = {cases:"Not applicable — not an outbreak", deaths:"Not applicable — not an outbreak"};
   });

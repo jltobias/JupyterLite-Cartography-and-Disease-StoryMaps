@@ -1,4 +1,4 @@
-// Each entry is an exact Wikimedia Commons file with an item-level public-domain notice.
+// Each entry links to a verified public-domain source (Wikimedia Commons or CDC).
 // These later educational videos are context for the stops, not period footage unless stated.
 window.STORYMAP_VIDEOS = {
   "tuberculosis-1901": [{
@@ -55,10 +55,23 @@ window.STORYMAP_VIDEOS = {
     title: "Zika Virus Prevention: Summary for General Public in Puerto Rico", filename: "Zika_Virus_Prevention-_Summary_for_General_Public_in_Puerto_Rico.webm",
     creator: "Centers for Disease Control and Prevention", date: "2016-05-05", duration: "2:22",
     context: "Contemporaneous Puerto Rico prevention message. Its health guidance reflects 2016 recommendations."
+  }, {
+    title: "Aedes aegypti Mosquito Life Cycle",
+    src: "https://www.cdc.gov/media/video/b-roll/mosquito-aedes-aegypti-high-res.mp4",
+    rightsUrl: "https://www.cdc.gov/media/b-roll/index.html",
+    creator: "Centers for Disease Control and Prevention", date: "CDC page: 2023-01-30", duration: "2:57",
+    context: "Modern mosquito life-cycle footage explains the vector; it does not depict the 2015-2016 Zika epidemic."
   }],
   "covid-2020": [{
     title: "COVID-19: 5 Things to Know About COVID-19", filename: "COVID-19-_5_Things_to_Know_About_COVID-19.webm",
     creator: "Centers for Disease Control and Prevention", date: "2020-02-19", duration: "2:32",
     context: "An early 2020 CDC briefing. Its medical guidance reflects what was known at that date."
+  }],
+  "dengue-2024": [{
+    title: "Aedes aegypti Mosquito Life Cycle",
+    src: "https://www.cdc.gov/media/video/b-roll/mosquito-aedes-aegypti-high-res.mp4",
+    rightsUrl: "https://www.cdc.gov/media/b-roll/index.html",
+    creator: "Centers for Disease Control and Prevention", date: "CDC page: 2023-01-30", duration: "2:57",
+    context: "Mosquito life-cycle footage provides vector context, not footage or a geographic map of the 2024 dengue upsurge."
   }]
 };

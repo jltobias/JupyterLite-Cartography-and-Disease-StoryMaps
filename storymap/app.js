@@ -61,12 +61,12 @@
       player.preload = "none";
       player.playsInline = true;
       player.setAttribute("aria-label", entry.title);
-      player.src = `https://commons.wikimedia.org/wiki/Special:Redirect/file/${encodeURIComponent(entry.filename)}`;
+      player.src = entry.src || `https://commons.wikimedia.org/wiki/Special:Redirect/file/${encodeURIComponent(entry.filename)}`;
       const credit = document.createElement("p");
       credit.className = "video-credit";
       credit.textContent = `${entry.creator} · ${entry.date} · ${entry.duration} · U.S. federal public domain · No edits.`;
       const link = document.createElement("p");
-      addLink(link, "Open exact video file and rights ↗", `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(entry.filename)}`);
+      addLink(link, "Open video source and rights ↗", entry.rightsUrl || `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(entry.filename)}`);
       card.append(heading, context, player, credit, link);
       $("video-list").append(card);
     });

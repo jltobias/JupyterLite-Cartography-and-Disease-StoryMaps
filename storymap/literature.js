@@ -2,6 +2,15 @@
 (() => {
   "use strict";
   const literature = {
+    "leptospirosis-nicaragua-1995": {
+      note: "The 2,259 evaluations and 15 pulmonary-hemorrhage deaths describe the investigated febrile syndrome, not a laboratory-confirmed leptospirosis total. Initial CDC counts were interim. Later national studies and modeled global burden are context, not numbers for this local outbreak.",
+      papers: [
+        ["Trevejo et al. (1998), Nicaragua epidemic and exposure investigation", "https://doi.org/10.1086/314424"],
+        ["CDC (1995), preliminary Nicaragua field report", "https://www.cdc.gov/mmwr/PDF/wk/mm4444.pdf#page=17"],
+        ["Muñoz-Zanzi et al. (2020), systematic review of published outbreaks, 1970–2012", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7363284/"],
+        ["Costa et al. (2015), modeled worldwide annual burden", "https://doi.org/10.1371/journal.pntd.0003898"]
+      ]
+    },
     "marseille-plague-1720": {
       note: "Research context: city first-wave and regional 1720–1722 mortality estimates refer to different populations and periods. Diffusion reconstructions depend on uneven local archives.",
       papers: [

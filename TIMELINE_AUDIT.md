@@ -1,6 +1,8 @@
 # Timeline integrity review
 
-Reviewed December 11, 2026. This review covers the 67 StoryMap stops, their narrative and literature modules, geographic readings, event figures, media metadata, and the timeline's major historical gaps. The [source register](REFERENCES.md) contains the stop-level citations. A linked paper or archival item is evidence for a claim only within its stated place, period, and measure; it does not grant image rights.
+Reviewed December 11, 2026. This baseline review covers the 67 StoryMap stops then present, their narrative and literature modules, geographic readings, event figures, media metadata, and the timeline's major historical gaps. A December 22 addition is noted below; the current StoryMap has 68 stops. The [source register](REFERENCES.md) contains the stop-level citations. A linked paper or archival item is evidence for a claim only within its stated place, period, and measure; it does not grant image rights.
+
+**December 22 update:** [Flood-associated leptospirosis in Nicaragua, 1995](storymap/index.html#leptospirosis-nicaragua-1995) was added as stop 68. The [published field investigation](https://doi.org/10.1086/314424) evaluated 2,259 people with nonmalarial fever and recorded 15 pulmonary-hemorrhage deaths in the investigated population; 26 of 51 studied case patients had evidence of acute leptospirosis. These are different measures. Neither the fever count nor the pulmonary-hemorrhage death count is a complete laboratory-confirmed leptospirosis total. The [CDC's initial report](https://www.cdc.gov/mmwr/PDF/wk/mm4444.pdf#page=17) used interim counts. The stop adds a sourced narrative, four research links, two geographic readings, a scoped Data entry, and an original map placeholder. The inventory and release-check counts below remain the December 11 audit snapshot.
 
 ## Method and scope
 

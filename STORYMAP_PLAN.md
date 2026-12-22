@@ -1,6 +1,6 @@
 # StoryMap expansion plan
 
-The [67-stop prototype](storymap/index.html#athens-430-bce) demonstrates the layout, navigation, map frame, interpretation, and source credit for one outbreak or period per stop. Thirteen stops have verified map images; 54 have researched narratives and an original placeholder. Forty-nine stops have dated, sourced case or death figures. The [README](README.md#prototype-image-credits) and [REFERENCES](REFERENCES.md#prototype-map-attributions) record each displayed map and its exact-file rights. The [image-candidate review](IMAGE_CANDIDATES.md) lists CC-licensed context illustrations and map leads for the placeholder stops.
+The [68-stop prototype](storymap/index.html#athens-430-bce) demonstrates the layout, navigation, map frame, interpretation, and source credit for one outbreak or period per stop. Thirteen stops have verified map images; 55 have researched narratives and an original placeholder. Fifty stops have dated, sourced case or death figures. The [README](README.md#prototype-image-credits) and [REFERENCES](REFERENCES.md#prototype-map-attributions) record each displayed map and its exact-file rights. The [image-candidate review](IMAGE_CANDIDATES.md) lists CC-licensed context illustrations and map leads for the placeholder stops.
 
 The [full-timeline integrity review](TIMELINE_AUDIT.md) documents the 2026 audit, five additions, and prioritized candidates.
 

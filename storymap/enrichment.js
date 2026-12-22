@@ -17,6 +17,7 @@
   };
 
   addStats("marseille-plague-1720", "No reliable citywide case count", "About 50,000 deaths estimated", "Marseille, first wave through December 1720; retrospective demographic estimate, excluding other Provençal communities and the 1722 recurrence", "https://www.persee.fr/doc/acths_0000-0001_2002_act_125_3_4819");
+  addStats("leptospirosis-nicaragua-1995", "No confirmed total; 2,259 residents evaluated for nonmalarial fever", "15 pulmonary-hemorrhage deaths among evaluated residents", "Achuapa and El Sauce, León Department, October 1995; syndrome investigation, with leptospirosis evidence in 26 of 51 studied case patients", "https://doi.org/10.1086/314424");
   addStats("cholera-second-1832", "No defensible pandemic-wide count", "No defensible pandemic-wide count", "Second cholera pandemic, 1826–1837; Brigham's city reports do not provide a complete global register", "https://doi.org/10.1371/journal.pone.0072498");
   addStats("hamburg-cholera-1892", "16,956 reported cases", "8,605 reported deaths", "Hamburg, August 16–November 12, 1892; counts in an 1895 Public Health Reports summary; other historical tallies differ", "https://stacks.cdc.gov/view/cdc/71478/cdc_71478_DS1.pdf#page=15");
   addStats("third-plague-hong-kong-1894", "No verified 1894 citywide total", "No verified 1894 citywide total", "Hong Kong, 1894; later global third-pandemic estimates must not be applied to this local outbreak", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10565080/");

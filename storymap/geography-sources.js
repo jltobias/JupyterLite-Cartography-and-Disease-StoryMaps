@@ -3,6 +3,8 @@
 (() => {
   "use strict";
   const works = {
+    nicaraguaLeptospirosis: ["Trevejo et al. (1998), floodwater and animal-exposure geography in León, Nicaragua", "https://doi.org/10.1086/314424"],
+    leptospirosisOutbreakReview: ["Muñoz-Zanzi et al. (2020), geographic and exposure patterns among 127 published outbreaks", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7363284/"],
     marseilleDiffusion: ["Signoli et al., demographic and spatial diffusion of the 1720–1723 Provençal plague", "https://www.persee.fr/doc/acths_0000-0001_2002_act_125_3_4819"],
     choleraBrigham: ["Koch (2014), Brigham's 1832 cholera map and the geography of global health", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4258784/"],
     hamburgFiltration: ["The Epidemiology of Enteric Fever and Cholera in Hamburg (1904), Elbe water and Altona comparison", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5544960/"],
@@ -92,6 +94,7 @@
     ngsSnow: ["Haywood (updated 2026), Mapping a London Epidemic, National Geographic Society (educational lesson)", "https://education.nationalgeographic.org/resource/mapping-a-london-epidemic/"]
   };
   const selection = {
+    "leptospirosis-nicaragua-1995": {focus:"Achuapa and El Sauce case-control evidence associates floodwater, creeks, rodents, and dogs with illness; it does not identify every infection site.", scholarship:["nicaraguaLeptospirosis","leptospirosisOutbreakReview"]},
     "marseille-plague-1720": {focus:"Dated Provençal community records support regional diffusion; city and regional death estimates must remain separate.", scholarship:["marseilleDiffusion"]},
     "cholera-second-1832": {focus:"Brigham's dated city reports and world map show the geography of observation, not a verified route of transmission.", scholarship:["choleraBrigham"]},
     "hamburg-cholera-1892": {focus:"Adjoining Hamburg and Altona water systems provide a historical spatial comparison with observational limits.", scholarship:["hamburgFiltration"]},
